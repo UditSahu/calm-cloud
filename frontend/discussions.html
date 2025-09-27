@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Discussions - CalmCloud</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/discussions.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="forum.html" class="nav-link">Community</a></li>
+                    <li><a href="discussions.html" class="nav-link">Discussions</a></li>
+                    <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="journal.html" class="nav-link">Journal</a></li>
+                    <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="discussions-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Community Discussions</h1>
+                <p class="hero-subtitle">Connect, share experiences, and support each other on your mental health journey</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="openNewPostModal()">
+                        <i class="fas fa-plus"></i>
+                        Start New Discussion
+                    </button>
+                    <button class="btn btn-outline btn-lg" onclick="toggleFilters()">
+                        <i class="fas fa-filter"></i>
+                        Filter Posts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="discussions-main">
+        <div class="container">
+            <!-- Filters Bar -->
+            <div class="filters-section" id="filtersSection">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="categoryFilter">Category</label>
+                        <select id="categoryFilter" onchange="filterPosts()">
+                            <option value="">All Categories</option>
+                            <option value="anxiety">Anxiety & Stress</option>
+                            <option value="depression">Depression</option>
+                            <option value="relationships">Relationships</option>
+                            <option value="academic">Academic Pressure</option>
+                            <option value="self-care">Self Care</option>
+                            <option value="general">General Support</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sortFilter">Sort By</label>
+                        <select id="sortFilter" onchange="sortPosts()">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="replies">Most Replies</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="searchInput">Search</label>
+                        <input type="text" id="searchInput" placeholder="Search discussions..." onkeyup="searchPosts()">
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-sm btn-outline" onclick="clearFilters()">
+                            <i class="fas fa-times"></i>
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="community-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalPosts">247</h3>
+                        <p>Total Discussions</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeMembers">89</h3>
+                        <p>Active Members</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalSupport">1.2k</h3>
+                        <p>Support Given</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="todayPosts">12</h3>
+                        <p>Posts Today</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Categories -->
+            <section class="featured-categories">
+                <h2 class="section-title">Popular Categories</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="anxiety">
+                        <div class="category-icon anxiety">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Anxiety & Stress</h3>
+                            <p>Share coping strategies and find support for anxiety and stress management</p>
+                            <div class="category-stats">
+                                <span class="posts-count">67 posts</span>
+                                <span class="members-count">34 members</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="depression">
+                        <div class="category-icon depression">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Depression Support</h3>
+                            <p>A safe space to discuss depression and find understanding from others</p>
+                            <div class="category-stats">
+                                <span class="posts-count">43 posts</span>
+                                <span class="members-count">28 members</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="relationships">
+                        <div class="category-icon relationships">
+                            <i class="fas fa-people-group"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Relationships</h3>
+                            <p>Navigate relationships, family issues, and social connections</p>
+                            <div class="category-stats">
+                                <span class="posts-count">52 posts</span>
+                                <span class="members-count">41 members</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="academic">
+                        <div class="category-icon academic">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Academic Pressure</h3>
+                            <p>Discuss study stress, exam anxiety, and academic challenges</p>
+                            <div class="category-stats">
+                                <span class="posts-count">38 posts</span>
+                                <span class="members-count">29 members</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="self-care">
+                        <div class="category-icon self-care">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Self Care</h3>
+                            <p>Share self-care tips, wellness routines, and healthy habits</p>
+                            <div class="category-stats">
+                                <span class="posts-count">29 posts</span>
+                                <span class="members-count">22 members</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="general">
+                        <div class="category-icon general">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>General Support</h3>
+                            <p>Open discussions for any mental health topic or general support</p>
+                            <div class="category-stats">
+                                <span class="posts-count">18 posts</span>
+                                <span class="members-count">15 members</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Discussion Posts -->
+            <section class="discussions-feed">
+                <div class="feed-header">
+                    <h2 class="section-title">Recent Discussions</h2>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="list">
+                            <i class="fas fa-list"></i>
+                            List View
+                        </button>
+                        <button class="view-btn" data-view="grid">
+                            <i class="fas fa-th"></i>
+                            Grid View
+                        </button>
+                    </div>
+                </div>
+
+                <div class="posts-container" id="postsContainer">
+                    <!-- Post 1 -->
+                    <article class="discussion-post" data-category="anxiety" data-date="2024-01-15">
+                        <div class="post-header">
+                            <div class="author-info">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="author-details">
+                                    <h4 class="author-name">Sarah M.</h4>
+                                    <span class="post-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="post-category anxiety">
+                                <i class="fas fa-heart-pulse"></i>
+                                Anxiety & Stress
+                            </div>
+                        </div>
+                        
+                        <div class="post-content">
+                            <h3 class="post-title">Dealing with exam anxiety - need advice</h3>
+                            <p class="post-excerpt">I've been struggling with severe anxiety before exams. My heart races, I can't sleep, and I feel like I'm going to fail even though I've studied hard. Has anyone found effective ways to manage this?</p>
+                        </div>
+                        
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-heart"></i>
+                                <span>24 likes</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-comment"></i>
+                                <span>8 replies</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-eye"></i>
+                                <span>156 views</span>
+                            </div>
+                        </div>
+                        
+                        <div class="post-actions">
+                            <button class="action-btn like-btn" onclick="toggleLike(this)">
+                                <i class="fas fa-heart"></i>
+                                Like
+                            </button>
+                            <button class="action-btn reply-btn" onclick="openPostModal(this)">
+                                <i class="fas fa-comment"></i>
+                                Reply
+                            </button>
+                            <button class="action-btn share-btn" onclick="sharePost(this)">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Post 2 -->
+                    <article class="discussion-post" data-category="self-care" data-date="2024-01-15">
+                        <div class="post-header">
+                            <div class="author-info">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="author-details">
+                                    <h4 class="author-name">Alex R.</h4>
+                                    <span class="post-time">4 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="post-category self-care">
+                                <i class="fas fa-spa"></i>
+                                Self Care
+                            </div>
+                        </div>
+                        
+                        <div class="post-content">
+                            <h3 class="post-title">My morning routine that changed my mental health</h3>
+                            <p class="post-excerpt">After months of feeling overwhelmed, I developed a simple morning routine that has made a huge difference. I wanted to share what worked for me in case it helps others...</p>
+                        </div>
+                        
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-heart"></i>
+                                <span>42 likes</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-comment"></i>
+                                <span>15 replies</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-eye"></i>
+                                <span>289 views</span>
+                            </div>
+                        </div>
+                        
+                        <div class="post-actions">
+                            <button class="action-btn like-btn" onclick="toggleLike(this)">
+                                <i class="fas fa-heart"></i>
+                                Like
+                            </button>
+                            <button class="action-btn reply-btn" onclick="openPostModal(this)">
+                                <i class="fas fa-comment"></i>
+                                Reply
+                            </button>
+                            <button class="action-btn share-btn" onclick="sharePost(this)">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Post 3 -->
+                    <article class="discussion-post" data-category="relationships" data-date="2024-01-14">
+                        <div class="post-header">
+                            <div class="author-info">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="author-details">
+                                    <h4 class="author-name">Maya K.</h4>
+                                    <span class="post-time">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="post-category relationships">
+                                <i class="fas fa-people-group"></i>
+                                Relationships
+                            </div>
+                        </div>
+                        
+                        <div class="post-content">
+                            <h3 class="post-title">How to set boundaries with family during college</h3>
+                            <p class="post-excerpt">I'm struggling to balance my independence as a college student while maintaining a good relationship with my family. They mean well but sometimes feel overwhelming...</p>
+                        </div>
+                        
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-heart"></i>
+                                <span>31 likes</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-comment"></i>
+                                <span>12 replies</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-eye"></i>
+                                <span>203 views</span>
+                            </div>
+                        </div>
+                        
+                        <div class="post-actions">
+                            <button class="action-btn like-btn" onclick="toggleLike(this)">
+                                <i class="fas fa-heart"></i>
+                                Like
+                            </button>
+                            <button class="action-btn reply-btn" onclick="openPostModal(this)">
+                                <i class="fas fa-comment"></i>
+                                Reply
+                            </button>
+                            <button class="action-btn share-btn" onclick="sharePost(this)">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Post 4 -->
+                    <article class="discussion-post" data-category="depression" data-date="2024-01-14">
+                        <div class="post-header">
+                            <div class="author-info">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="author-details">
+                                    <h4 class="author-name">Jordan T.</h4>
+                                    <span class="post-time">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="post-category depression">
+                                <i class="fas fa-cloud-rain"></i>
+                                Depression Support
+                            </div>
+                        </div>
+                        
+                        <div class="post-content">
+                            <h3 class="post-title">Small wins matter - celebrating progress</h3>
+                            <p class="post-excerpt">Today I managed to get out of bed, take a shower, and attend one class. It might not seem like much, but for me right now, it's everything. Want to remind others that small steps count too.</p>
+                        </div>
+                        
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-heart"></i>
+                                <span>67 likes</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-comment"></i>
+                                <span>23 replies</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-eye"></i>
+                                <span>412 views</span>
+                            </div>
+                        </div>
+                        
+                        <div class="post-actions">
+                            <button class="action-btn like-btn" onclick="toggleLike(this)">
+                                <i class="fas fa-heart"></i>
+                                Like
+                            </button>
+                            <button class="action-btn reply-btn" onclick="openPostModal(this)">
+                                <i class="fas fa-comment"></i>
+                                Reply
+                            </button>
+                            <button class="action-btn share-btn" onclick="sharePost(this)">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Post 5 -->
+                    <article class="discussion-post" data-category="academic" data-date="2024-01-13">
+                        <div class="post-header">
+                            <div class="author-info">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="author-details">
+                                    <h4 class="author-name">Priya S.</h4>
+                                    <span class="post-time">2 days ago</span>
+                                </div>
+                            </div>
+                            <div class="post-category academic">
+                                <i class="fas fa-graduation-cap"></i>
+                                Academic Pressure
+                            </div>
+                        </div>
+                        
+                        <div class="post-content">
+                            <h3 class="post-title">Imposter syndrome in competitive programs</h3>
+                            <p class="post-excerpt">I'm in a highly competitive program and constantly feel like I don't belong here. Everyone seems so much smarter and more capable. How do you deal with feeling like a fraud?</p>
+                        </div>
+                        
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-heart"></i>
+                                <span>38 likes</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-comment"></i>
+                                <span>19 replies</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-eye"></i>
+                                <span>267 views</span>
+                            </div>
+                        </div>
+                        
+                        <div class="post-actions">
+                            <button class="action-btn like-btn" onclick="toggleLike(this)">
+                                <i class="fas fa-heart"></i>
+                                Like
+                            </button>
+                            <button class="action-btn reply-btn" onclick="openPostModal(this)">
+                                <i class="fas fa-comment"></i>
+                                Reply
+                            </button>
+                            <button class="action-btn share-btn" onclick="sharePost(this)">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-section">
+                    <button class="btn btn-outline btn-lg" onclick="loadMorePosts()">
+                        <i class="fas fa-plus"></i>
+                        Load More Discussions
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- New Post Modal -->
+    <div class="modal" id="newPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start New Discussion</h3>
+                <button class="close-btn" onclick="closeModal('newPostModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="newPostForm" onsubmit="submitNewPost(event)">
+                    <div class="form-group">
+                        <label for="postTitle">Discussion Title</label>
+                        <input type="text" id="postTitle" class="form-input" placeholder="What would you like to discuss?" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postCategory">Category</label>
+                        <select id="postCategory" class="form-input" required>
+                            <option value="">Select a category</option>
+                            <option value="anxiety">Anxiety & Stress</option>
+                            <option value="depression">Depression Support</option>
+                            <option value="relationships">Relationships</option>
+                            <option value="academic">Academic Pressure</option>
+                            <option value="self-care">Self Care</option>
+                            <option value="general">General Support</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postContent">Your Message</label>
+                        <textarea id="postContent" class="form-textarea" placeholder="Share your thoughts, experiences, or questions. Remember to be respectful and supportive." required></textarea>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="anonymousPost">
+                            Post anonymously
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="allowReplies" checked>
+                            Allow replies
+                        </label>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" onclick="closeModal('newPostModal')">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Post Discussion
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div class="modal" id="postDetailModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="modalPostTitle">Discussion Details</h3>
+                <button class="close-btn" onclick="closeModal('postDetailModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="postDetailContent">
+                    <!-- Post details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>CalmCloud</span>
+                    </div>
+                    <p>Supporting mental health and well-being in the digital age.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="discussions.html">Discussions</a></li>
+                        <li><a href="forum.html">Forum</a></li>
+                        <li><a href="#guidelines">Guidelines</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="resources.html">Mental Health Resources</a></li>
+                        <li><a href="assessment.html">Assessment Tools</a></li>
+                        <li><a href="chat.html">AI Support</a></li>
+                        <li><a href="#crisis">Crisis Help</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CalmCloud. All rights reserved. | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/discussions.js"></script>
+</body>
+</html>

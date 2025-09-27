@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CalmCloud</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </a>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="#overview" onclick="showSection('overview')">
+                        <i class="fas fa-home"></i>
+                        <span>Overview</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="appointments.html">
+                        <i class="fas fa-calendar"></i>
+                        <span>Appointments</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="screening.html">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Assessments</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="resources.html">
+                        <i class="fas fa-book"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="chat.html">
+                        <i class="fas fa-comments"></i>
+                        <span>AI Support</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="forum.html">
+                        <i class="fas fa-users"></i>
+                        <span>Community</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#profile" onclick="showSection('profile')">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="emergency-button">
+                    <a href="emergency.html" class="btn btn-danger btn-full">
+                        <i class="fas fa-phone"></i> Emergency Help
+                    </a>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="userName">Loading...</span>
+                        <small>Student</small>
+                    </div>
+                    <a href="login.html" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Profile Section -->
+            <section id="profile-section" class="dashboard-section">
+                <div class="profile-container">
+                    <!-- Profile Header -->
+                    <div class="profile-header">
+                        <div class="profile-banner">
+                            <div class="profile-avatar-large">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="profile-header-info">
+                                <h1 id="profileDisplayName">Loading...</h1>
+                                <p id="profileDisplayEmail">Loading...</p>
+                                <span class="profile-badge">Student</span>
+                            </div>
+                            <button class="btn btn-primary profile-edit-btn" onclick="editProfile()">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Profile Content Grid -->
+                    <div class="profile-content-grid">
+                        <!-- Personal Information -->
+                        <div class="profile-section-card">
+                            <div class="section-icon">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <h3>Personal Information</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Full Name</span>
+                                    <span class="info-value" id="profileFullName">Not specified</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Email Address</span>
+                                    <span class="info-value" id="profileEmail">Not specified</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">College/University</span>
+                                    <span class="info-value" id="profileCollege">Not specified</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Department</span>
+                                    <span class="info-value" id="profileDepartment">Not specified</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Year of Study</span>
+                                    <span class="info-value" id="profileYear">Not specified</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Phone Number</span>
+                                    <span class="info-value" id="profilePhone">Not specified</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notification Settings -->
+                        <div class="profile-section-card">
+                            <div class="section-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h3>Notification Settings</h3>
+                            <div class="settings-grid">
+                                <div class="setting-row">
+                                    <div class="setting-content">
+                                        <h4>Email Notifications</h4>
+                                        <p>Receive updates about appointments and assessments</p>
+                                    </div>
+                                    <label class="modern-toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-content">
+                                        <h4>SMS Reminders</h4>
+                                        <p>Get text reminders for upcoming appointments</p>
+                                    </div>
+                                    <label class="modern-toggle">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-content">
+                                        <h4>Push Notifications</h4>
+                                        <p>Receive browser notifications for important updates</p>
+                                    </div>
+                                    <label class="modern-toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Privacy & Security -->
+                        <div class="profile-section-card">
+                            <div class="section-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Privacy & Security</h3>
+                            <div class="settings-grid">
+                                <div class="setting-row">
+                                    <div class="setting-content">
+                                        <h4>Profile Visibility</h4>
+                                        <p>Control who can see your profile information</p>
+                                    </div>
+                                    <label class="modern-toggle">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-content">
+                                        <h4>Activity Status</h4>
+                                        <p>Show when you're active on the platform</p>
+                                    </div>
+                                    <label class="modern-toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="security-actions">
+                                <button class="btn btn-outline" onclick="changePassword()">
+                                    <i class="fas fa-key"></i> Change Password
+                                </button>
+                                <button class="btn btn-outline" onclick="enable2FA()">
+                                    <i class="fas fa-mobile-alt"></i> Enable 2FA
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Emergency Contacts -->
+                        <div class="profile-section-card">
+                            <div class="section-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <h3>Emergency Contacts</h3>
+                            <div class="emergency-list">
+                                <div class="emergency-contact">
+                                    <div class="contact-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>Primary Contact</h4>
+                                        <p id="emergencyContact1">Not specified</p>
+                                        <span class="contact-relation">Parent/Guardian</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline">Edit</button>
+                                </div>
+                                <div class="emergency-contact">
+                                    <div class="contact-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>Secondary Contact</h4>
+                                        <p id="emergencyContact2">Not specified</p>
+                                        <span class="contact-relation">Friend/Relative</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline">Edit</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline add-contact-btn" onclick="addEmergencyContact()">
+                                <i class="fas fa-plus"></i> Add Emergency Contact
+                            </button>
+                        </div>
+
+                        <!-- Account Management -->
+                        <div class="profile-section-card danger-card">
+                            <div class="section-icon danger-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3>Account Management</h3>
+                            <div class="danger-actions">
+                                <div class="danger-item">
+                                    <div class="danger-info">
+                                        <h4>Download Your Data</h4>
+                                        <p>Get a copy of all your data stored on CalmCloud</p>
+                                    </div>
+                                    <button class="btn btn-outline" onclick="downloadData()">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                </div>
+                                <div class="danger-item">
+                                    <div class="danger-info">
+                                        <h4>Deactivate Account</h4>
+                                        <p>Temporarily disable your account (can be reactivated)</p>
+                                    </div>
+                                    <button class="btn btn-warning" onclick="deactivateAccount()">
+                                        <i class="fas fa-pause"></i> Deactivate
+                                    </button>
+                                </div>
+                                <div class="danger-item">
+                                    <div class="danger-info">
+                                        <h4>Delete Account</h4>
+                                        <p>Permanently delete your account and all data</p>
+                                    </div>
+                                    <button class="btn btn-danger" onclick="deleteAccount()">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Overview Section -->
+            <div id="overview-section" class="dashboard-section active">
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-icon appointments">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="appointmentCount">3</h3>
+                            <p>Upcoming Appointments</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-icon screenings">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="screeningCount">7</h3>
+                            <p>Assessments Completed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-icon chats">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="chatCount">12</h3>
+                            <p>AI Chat Sessions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-icon wellness">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="wellnessScore">85</h3>
+                            <p>Wellness Score</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Mood Chart -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Mood Tracking</h3>
+                        <a href="screening.html" class="btn btn-outline btn-sm">
+                            <i class="fas fa-plus"></i> New Assessment
+                        </a>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="moodChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <a href="screening.html" class="action-btn">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Take Assessment</span>
+                        </a>
+                        <a href="appointments.html" class="action-btn">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Book Appointment</span>
+                        </a>
+                        <a href="chat.html" class="action-btn">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Support</span>
+                        </a>
+                        <a href="resources.html" class="action-btn">
+                            <i class="fas fa-book-open"></i>
+                            <span>Resources</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3>Recent Activity</h3>
+                    <a href="#" class="btn btn-outline btn-sm">View All</a>
+                </div>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Completed PHQ-9 Assessment</h4>
+                            <p>2 hours ago • Mild depression symptoms detected</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>AI Chat Session</h4>
+                            <p>Yesterday • Discussed coping strategies</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Appointment Scheduled</h4>
+                            <p>3 days ago • Dr. Smith - March 20, 2:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <form id="profileForm" class="modal-body">
+                <div class="form-group">
+                    <label for="editFullName">Full Name</label>
+                    <input type="text" id="editFullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" name="email" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="editCollege">College/University</label>
+                    <input type="text" id="editCollege" name="collegeName">
+                </div>
+                <div class="form-group">
+                    <label for="editDepartment">Department</label>
+                    <input type="text" id="editDepartment" name="department">
+                </div>
+                <div class="form-group">
+                    <label for="editYear">Year of Study</label>
+                    <select id="editYear" name="yearOfStudy">
+                        <option value="">Select Year</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                        <option value="5">5th Year</option>
+                        <option value="postgraduate">Postgraduate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editPhone">Phone Number</label>
+                    <input type="tel" id="editPhone" name="phoneNumber">
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeProfileModal()">Cancel</button>
+                <button type="submit" form="profileForm" class="btn btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            initializeMoodChart();
+            // Show overview section by default
+            showSection('overview');
+        });
+
+        // Load user data
+        function loadUserData() {
+            const userEmail = localStorage.getItem('userEmail') || 'Student';
+            document.getElementById('userName').textContent = userEmail.split('@')[0];
+            loadProfileData();
+        }
+
+        // Load profile data from backend
+        async function loadProfileData() {
+            try {
+                const response = await fetch(buildApiUrl('/api/users/profile'), {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const userData = await response.json();
+                    
+                    // Update profile display with real data
+                    document.getElementById('profileFullName').textContent = userData.full_name || 'Student';
+                    document.getElementById('profileEmail').textContent = userData.email || '';
+                    document.getElementById('profileDisplayName').textContent = userData.full_name || 'Student';
+                    document.getElementById('profileDisplayEmail').textContent = userData.email || '';
+                    
+                    // Update user name in header
+                    document.getElementById('userName').textContent = userData.full_name || userData.username || 'Student';
+                    
+                    // Load dashboard analytics
+                    await loadDashboardAnalytics();
+                    
+                } else {
+                    // Fallback to localStorage data
+                    const userEmail = localStorage.getItem('userEmail') || '';
+                    const userName = localStorage.getItem('userName') || userEmail.split('@')[0] || 'Student';
+                    
+                    document.getElementById('profileFullName').textContent = userName;
+                    document.getElementById('profileEmail').textContent = userEmail;
+                    document.getElementById('profileDisplayName').textContent = userName;
+                    document.getElementById('profileDisplayEmail').textContent = userEmail;
+                    document.getElementById('userName').textContent = userName;
+                }
+            } catch (error) {
+                console.error('Error loading profile data:', error);
+                // Use fallback data
+                const userEmail = localStorage.getItem('userEmail') || '';
+                const userName = localStorage.getItem('userName') || userEmail.split('@')[0] || 'Student';
+                document.getElementById('userName').textContent = userName;
+            }
+        }
+        
+        // Load dashboard analytics from backend
+        async function loadDashboardAnalytics() {
+            try {
+                const response = await fetch(buildApiUrl('/api/dashboard/analytics'), {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const analytics = await response.json();
+                    
+                    // Update dashboard stats with real data
+                    if (analytics.total_screenings !== undefined) {
+                        document.getElementById('totalScreenings').textContent = analytics.total_screenings;
+                    }
+                    if (analytics.total_appointments !== undefined) {
+                        document.getElementById('totalAppointments').textContent = analytics.total_appointments;
+                    }
+                    if (analytics.forum_posts !== undefined) {
+                        document.getElementById('forumPosts').textContent = analytics.forum_posts;
+                    }
+                    if (analytics.chat_sessions !== undefined) {
+                        document.getElementById('chatSessions').textContent = analytics.chat_sessions;
+                    }
+                    
+                    // Update mood chart with real data if available
+                    if (analytics.mood_data) {
+                        updateMoodChart(analytics.mood_data);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading dashboard analytics:', error);
+            }
+        }
+
+        // Profile functions
+        function editProfile() {
+            const userEmail = localStorage.getItem('userEmail') || '';
+            const userName = userEmail.split('@')[0] || '';
+            
+            // Populate modal with current data
+            document.getElementById('editFullName').value = userName;
+            document.getElementById('editEmail').value = userEmail;
+            
+            // Show modal
+            document.getElementById('profileModal').style.display = 'flex';
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+
+        function changePassword() {
+            alert('Password change functionality would be implemented here');
+        }
+
+        function downloadData() {
+            alert('Data download functionality would be implemented here');
+        }
+
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                alert('Account deletion functionality would be implemented here');
+            }
+        }
+
+        function enable2FA() {
+            alert('2FA setup functionality would be implemented here');
+        }
+
+        function deactivateAccount() {
+            if (confirm('Are you sure you want to deactivate your account? You can reactivate it later by logging in.')) {
+                alert('Account deactivation functionality would be implemented here');
+            }
+        }
+
+        function addEmergencyContact() {
+            alert('Emergency contact addition functionality would be implemented here');
+        }
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all menu items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(`${sectionName}-section`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Add active class to selected menu item
+            const activeMenuItem = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeMenuItem) {
+                activeMenuItem.closest('.menu-item').classList.add('active');
+            }
+        }
+
+        // Profile form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileForm = document.getElementById('profileForm');
+            if (profileForm) {
+                profileForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const fullName = formData.get('fullName');
+                    const collegeName = formData.get('collegeName');
+                    const department = formData.get('department');
+                    const yearOfStudy = formData.get('yearOfStudy');
+                    const phoneNumber = formData.get('phoneNumber');
+                    
+                    // Update display
+                    document.getElementById('profileFullName').textContent = fullName || 'Not specified';
+                    document.getElementById('profileCollege').textContent = collegeName || 'Not specified';
+                    document.getElementById('profileDepartment').textContent = department || 'Not specified';
+                    document.getElementById('profileYear').textContent = yearOfStudy || 'Not specified';
+                    
+                    // Close modal
+                    closeProfileModal();
+                    
+                    alert('Profile updated successfully!');
+                });
+            }
+        });
+
+        // Initialize mood chart
+        function initializeMoodChart() {
+            const ctx = document.getElementById('moodChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Mood Score',
+                        data: [7, 6, 8, 5, 7, 9, 8],
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            grid: {
+                                color: 'rgba(102, 126, 234, 0.1)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

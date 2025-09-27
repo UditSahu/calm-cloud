@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Map - CalmCloud</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/sitemap.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <div class="theme-toggle-container">
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+            <div class="toggle-icon">
+                <i class="fas fa-moon" id="darkModeIcon"></i>
+            </div>
+            <span class="toggle-text" id="toggleText">Dark</span>
+        </button>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="forum.html" class="nav-link">Community</a></li>
+                    <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="journal.html" class="nav-link">Journal</a></li>
+                    <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Site Map</h1>
+                    <p>Navigate through all pages and features of CalmCloud - your comprehensive mental health platform.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Site Map Content -->
+        <section class="sitemap-content">
+            <div class="container">
+                <div class="sitemap-grid">
+                    <!-- Main Pages -->
+                    <div class="sitemap-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h2>Main Pages</h2>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li>
+                                <a href="/">
+                                    <i class="fas fa-home"></i>
+                                    <span>Home</span>
+                                    <small>Welcome page with platform overview</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/about.html">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>About Us</span>
+                                    <small>Learn about our mission and team</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/how-it-works.html">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>How It Works</span>
+                                    <small>Understand our platform features</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/contact.html">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>Contact</span>
+                                    <small>Get in touch with our team</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Mental Health Tools -->
+                    <div class="sitemap-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h2>Mental Health Tools</h2>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li>
+                                <a href="/assessment.html">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    <span>Mental Health Assessment</span>
+                                    <small>PHQ-9 and GAD-7 screening tools</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/chat.html">
+                                    <i class="fas fa-robot"></i>
+                                    <span>AI Support Assistant</span>
+                                    <small>24/7 AI-powered mental health support</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/journal.html">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>Personal Journal</span>
+                                    <small>Private journaling with mood tracking</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/mood-tracker.html">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Mood Tracker</span>
+                                    <small>Track and visualize your emotional patterns</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/meditation.html">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>Guided Meditation</span>
+                                    <small>Mindfulness and relaxation exercises</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Community & Support -->
+                    <div class="sitemap-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h2>Community & Support</h2>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li>
+                                <a href="/forum.html">
+                                    <i class="fas fa-comments"></i>
+                                    <span>Community Forum</span>
+                                    <small>Connect with peers and share experiences</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/support-groups.html">
+                                    <i class="fas fa-hands-helping"></i>
+                                    <span>Support Groups</span>
+                                    <small>Join topic-specific support communities</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/peer-mentorship.html">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span>Peer Mentorship</span>
+                                    <small>Connect with experienced mentors</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/crisis-support.html">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Crisis Support</span>
+                                    <small>Immediate help for mental health crises</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Educational Resources -->
+                    <div class="sitemap-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h2>Educational Resources</h2>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li>
+                                <a href="/resources.html">
+                                    <i class="fas fa-book"></i>
+                                    <span>Resource Library</span>
+                                    <small>Comprehensive mental health education</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/articles.html">
+                                    <i class="fas fa-newspaper"></i>
+                                    <span>Articles & Guides</span>
+                                    <small>Expert-written mental health content</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/videos.html">
+                                    <i class="fas fa-video"></i>
+                                    <span>Educational Videos</span>
+                                    <small>Visual learning resources and tutorials</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/podcasts.html">
+                                    <i class="fas fa-podcast"></i>
+                                    <span>Mental Health Podcasts</span>
+                                    <small>Audio content for on-the-go learning</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/worksheets.html">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Worksheets & Tools</span>
+                                    <small>Downloadable self-help materials</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Professional Services -->
+                    <div class="sitemap-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h2>Professional Services</h2>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li>
+                                <a href="/find-therapist.html">
+                                    <i class="fas fa-search"></i>
+                                    <span>Find a Therapist</span>
+                                    <small>Connect with licensed mental health professionals</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/book-appointment.html">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>Book Appointment</span>
+                                    <small>Schedule counseling sessions</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/teletherapy.html">
+                                    <i class="fas fa-video"></i>
+                                    <span>Online Therapy</span>
+                                    <small>Virtual counseling sessions</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/group-therapy.html">
+                                    <i class="fas fa-users"></i>
+                                    <span>Group Therapy</span>
+                                    <small>Therapeutic group sessions</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Account & Settings -->
+                    <div class="sitemap-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                            <h2>Account & Settings</h2>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li>
+                                <a href="/login.html">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <span>Login</span>
+                                    <small>Access your account</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/register.html">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Register</span>
+                                    <small>Create a new account</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/dashboard.html">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Dashboard</span>
+                                    <small>Your personalized mental health overview</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/profile.html">
+                                    <i class="fas fa-user"></i>
+                                    <span>Profile Settings</span>
+                                    <small>Manage your personal information</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/privacy-settings.html">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Privacy Settings</span>
+                                    <small>Control your data and privacy preferences</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Emergency Resources -->
+                    <div class="sitemap-section emergency-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-ambulance"></i>
+                            </div>
+                            <h2>Emergency Resources</h2>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li>
+                                <a href="/crisis-resources.html">
+                                    <i class="fas fa-life-ring"></i>
+                                    <span>Crisis Resources</span>
+                                    <small>Immediate help and emergency contacts</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:9152987821">
+                                    <i class="fas fa-phone"></i>
+                                    <span>Vandrevala Foundation</span>
+                                    <small>Call: 9152987821 (24/7 Crisis Helpline)</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:108">
+                                    <i class="fas fa-ambulance"></i>
+                                    <span>Emergency Services</span>
+                                    <small>Call: 108 (National Emergency Number)</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/safety-plan.html">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <span>Safety Plan</span>
+                                    <small>Create your personal crisis safety plan</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Legal & Policies -->
+                    <div class="sitemap-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <h2>Legal & Policies</h2>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li>
+                                <a href="/privacy.html">
+                                    <i class="fas fa-user-secret"></i>
+                                    <span>Privacy Policy</span>
+                                    <small>How we protect your personal information</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/terms.html">
+                                    <i class="fas fa-file-contract"></i>
+                                    <span>Terms of Service</span>
+                                    <small>Platform usage terms and conditions</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/cookies.html">
+                                    <i class="fas fa-cookie-bite"></i>
+                                    <span>Cookie Policy</span>
+                                    <small>Information about our cookie usage</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/accessibility.html">
+                                    <i class="fas fa-universal-access"></i>
+                                    <span>Accessibility</span>
+                                    <small>Our commitment to digital accessibility</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="sitemap-stats">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Pages & Features</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Main Categories</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Support Available</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Confidential</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Box -->
+                <div class="sitemap-search">
+                    <div class="search-container">
+                        <h3>Looking for something specific?</h3>
+                        <div class="search-box">
+                            <input type="text" id="sitemapSearch" placeholder="Search pages and features..." onkeyup="searchSitemap()">
+                            <button type="button" onclick="searchSitemap()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>CalmCloud</span>
+                    </div>
+                    <p>Your Mind Deserves Care. Find comfort, guidance, and tools to heal, grow, and thrive.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/assessment.html">Assessment</a></li>
+                        <li><a href="/chat.html">AI Support</a></li>
+                        <li><a href="/journal.html">Journal</a></li>
+                        <li><a href="/forum.html">Community</a></li>
+                        <li><a href="/resources.html">Resources</a></li>
+                        <li><a href="/how-it-works.html">How It Works</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/journal.html">Personal Journal</a></li>
+                        <li><a href="/mood-tracker.html">Mood Tracking</a></li>
+                        <li><a href="/meditation.html">Guided Meditation</a></li>
+                        <li><a href="/crisis-support.html">Crisis Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about.html">About Us</a></li>
+                        <li><a href="/how-it-works.html">How It Works</a></li>
+                        <li><a href="/sitemap.html">Site Map</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <ul>
+                        <li><a href="tel:9152987821">Vandrevala Foundation</a></li>
+                        <li><a href="tel:108">Emergency Services</a></li>
+                        <li><a href="/crisis-resources.html">Crisis Resources</a></li>
+                        <li><a href="/find-therapist.html">Find a Therapist</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 CalmCloud | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Sitemap search functionality
+        function searchSitemap() {
+            const searchTerm = document.getElementById('sitemapSearch').value.toLowerCase();
+            const searchResults = document.getElementById('searchResults');
+            const allLinks = document.querySelectorAll('.sitemap-list a');
+            
+            if (searchTerm.length < 2) {
+                searchResults.innerHTML = '';
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            const matches = [];
+            allLinks.forEach(link => {
+                const title = link.querySelector('span').textContent.toLowerCase();
+                const description = link.querySelector('small').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    matches.push({
+                        title: link.querySelector('span').textContent,
+                        description: link.querySelector('small').textContent,
+                        url: link.href,
+                        icon: link.querySelector('i').className
+                    });
+                }
+            });
+            
+            if (matches.length > 0) {
+                searchResults.innerHTML = matches.map(match => `
+                    <div class="search-result">
+                        <a href="${match.url}">
+                            <i class="${match.icon}"></i>
+                            <div>
+                                <div class="result-title">${match.title}</div>
+                                <div class="result-description">${match.description}</div>
+                            </div>
+                        </a>
+                    </div>
+                `).join('');
+                searchResults.style.display = 'block';
+            } else {
+                searchResults.innerHTML = '<div class="no-results">No matching pages found</div>';
+                searchResults.style.display = 'block';
+            }
+        }
+        
+        // Hide search results when clicking outside
+        document.addEventListener('click', function(e) {
+            const searchContainer = document.querySelector('.search-container');
+            if (!searchContainer.contains(e.target)) {
+                document.getElementById('searchResults').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

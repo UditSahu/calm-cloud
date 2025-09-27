@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Screening - CalmCloud</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/screening.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="screening-container">
+        <div class="screening-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>CalmCloud</span>
+            </a>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+
+        <!-- Screening Selection -->
+        <div class="screening-selection" id="screeningSelection">
+            <div class="container">
+                <h1>Mental Health Assessment</h1>
+                <p class="subtitle">Choose an evidence-based screening tool to assess your mental health</p>
+                
+                <div class="screening-options">
+                    <div class="screening-option" onclick="startScreening('phq9')">
+                        <div class="option-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>PHQ-9 Depression Screening</h3>
+                        <p>Assess depression symptoms over the past two weeks</p>
+                        <div class="option-meta">
+                            <span><i class="fas fa-clock"></i> 3-5 minutes</span>
+                            <span><i class="fas fa-list"></i> 9 questions</span>
+                        </div>
+                        <button class="btn btn-primary">Start Assessment</button>
+                    </div>
+                    
+                    <div class="screening-option" onclick="startScreening('gad7')">
+                        <div class="option-icon">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                        <h3>GAD-7 Anxiety Screening</h3>
+                        <p>Measure generalized anxiety disorder symptoms</p>
+                        <div class="option-meta">
+                            <span><i class="fas fa-clock"></i> 2-4 minutes</span>
+                            <span><i class="fas fa-list"></i> 7 questions</span>
+                        </div>
+                        <button class="btn btn-primary">Start Assessment</button>
+                    </div>
+                    
+                    <div class="screening-option" onclick="startScreening('wellness')">
+                        <div class="option-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h3>Daily Wellness Check</h3>
+                        <p>Quick daily mood and wellness tracking</p>
+                        <div class="option-meta">
+                            <span><i class="fas fa-clock"></i> 1-2 minutes</span>
+                            <span><i class="fas fa-list"></i> 4 questions</span>
+                        </div>
+                        <button class="btn btn-secondary">Daily Check-in</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screening Form -->
+        <div class="screening-form" id="screeningForm" style="display: none;">
+            <div class="container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="screening-content">
+                    <h2 id="screeningTitle"></h2>
+                    <p id="screeningDescription"></p>
+                    
+                    <div class="question-container" id="questionContainer">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                    
+                    <div class="screening-navigation">
+                        <button class="btn btn-outline" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+                        <button class="btn btn-success" id="submitBtn" onclick="submitScreening()" style="display: none;">Submit Assessment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="screening-results" id="screeningResults" style="display: none;">
+            <div class="container">
+                <div class="results-content">
+                    <div class="results-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Assessment Complete</h2>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="scoreValue">0</span>
+                            <small>Total Score</small>
+                        </div>
+                        <div class="severity-level">
+                            <span id="severityLevel">Minimal</span>
+                            <p id="severityDescription">Your responses suggest minimal symptoms.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations">
+                        <h3>Recommendations</h3>
+                        <div id="recommendationsContent">
+                            <!-- Recommendations will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="next-steps">
+                        <h3>Next Steps</h3>
+                        <div id="nextStepsContent">
+                            <!-- Next steps will be loaded here -->
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="bookAppointment()">
+                                <i class="fas fa-calendar"></i> Book Counselor Appointment
+                            </button>
+                            <button class="btn btn-secondary" onclick="openChat()">
+                                <i class="fas fa-comments"></i> Chat with AI Support
+                            </button>
+                            <button class="btn btn-outline" onclick="viewResources()">
+                                <i class="fas fa-book"></i> View Resources
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="btn btn-outline" onclick="retakeScreening()">Take Another Assessment</button>
+                        <button class="btn btn-outline" onclick="window.location.href='dashboard.html'">View Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreeningType = '';
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let responses = [];
+
+        // Get screening type from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const screeningType = urlParams.get('type');
+        
+        if (screeningType) {
+            startScreening(screeningType);
+        }
+
+        async function startScreening(type) {
+            currentScreeningType = type;
+            
+            // Mock data for different screening types
+            const screeningData = {
+                phq9: {
+                    title: "PHQ-9 Depression Screening",
+                    description: "This questionnaire asks about your feelings and behaviors over the past two weeks. Please answer honestly for the most accurate assessment.",
+                    questions: [
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by little interest or pleasure in doing things?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by feeling down, depressed, or hopeless?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by trouble falling or staying asleep, or sleeping too much?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by feeling tired or having little energy?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by poor appetite or overeating?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by feeling bad about yourself or that you are a failure or have let yourself or your family down?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by trouble concentrating on things, such as reading the newspaper or watching television?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by thoughts that you would be better off dead, or of hurting yourself?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        }
+                    ]
+                },
+                gad7: {
+                    title: "GAD-7 Anxiety Screening",
+                    description: "This questionnaire measures anxiety levels over the past two weeks. Please select the answer that best describes how often you've experienced each symptom.",
+                    questions: [
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by feeling nervous, anxious, or on edge?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by not being able to stop or control worrying?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by worrying too much about different things?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by trouble relaxing?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by being so restless that it is hard to sit still?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by becoming easily annoyed or irritable?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        },
+                        {
+                            question: "Over the last 2 weeks, how often have you been bothered by feeling afraid, as if something awful might happen?",
+                            options: ["Not at all", "Several days", "More than half the days", "Nearly every day"]
+                        }
+                    ]
+                },
+                wellness: {
+                    title: "Daily Wellness Check",
+                    description: "A quick check-in to assess your current mood and well-being. This helps track your mental health over time.",
+                    questions: [
+                        {
+                            question: "How would you rate your overall mood today?",
+                            options: ["Very positive", "Somewhat positive", "Neutral", "Somewhat negative", "Very negative"]
+                        },
+                        {
+                            question: "How would you rate your stress level today?",
+                            options: ["Very low", "Low", "Moderate", "High", "Very high"]
+                        },
+                        {
+                            question: "How well did you sleep last night?",
+                            options: ["Excellent", "Good", "Fair", "Poor", "Very poor"]
+                        },
+                        {
+                            question: "How confident do you feel about handling today's challenges?",
+                            options: ["Very confident", "Confident", "Somewhat confident", "Not very confident", "Not confident at all"]
+                        }
+                    ]
+                }
+            };
+
+            const data = screeningData[type];
+            if (!data) {
+                alert('Screening type not found');
+                return;
+            }
+            
+            questions = data.questions;
+            document.getElementById('screeningTitle').textContent = data.title;
+            document.getElementById('screeningDescription').textContent = data.description;
+            
+            document.getElementById('screeningSelection').style.display = 'none';
+            document.getElementById('screeningForm').style.display = 'block';
+            
+            currentQuestionIndex = 0;
+            responses = [];
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            const container = document.getElementById('questionContainer');
+            
+            container.innerHTML = `
+                <div class="question">
+                    <h3>Question ${currentQuestionIndex + 1} of ${questions.length}</h3>
+                    <p class="question-text">${question.question}</p>
+                    <div class="answer-options">
+                        ${question.options.map((option, index) => `
+                            <label class="radio-option">
+                                <input type="radio" name="answer" value="${index}" onchange="selectAnswer(${index})">
+                                <span class="radio-custom"></span>
+                                <span class="option-text">${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+            updateNavigation();
+        }
+
+        function selectAnswer(value) {
+            responses[currentQuestionIndex] = {
+                question_id: currentQuestionIndex + 1,
+                response: value
+            };
+            
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'inline-block';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                submitBtn.style.display = 'none';
+            }
+            
+            nextBtn.disabled = !responses[currentQuestionIndex];
+        }
+
+        async function submitScreening() {
+            try {
+                const authToken = localStorage.getItem('authToken');
+                if (!authToken) {
+                    alert('Please log in to submit your screening.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const submissionData = {
+                    screening_type: currentScreeningType,
+                    responses: responses
+                };
+
+                console.log('Submitting screening:', submissionData);
+
+                const response = await fetch(`http://localhost:8000/api/screening/${currentScreeningType}/submit`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify(submissionData)
+                });
+
+                console.log('Screening response status:', response.status);
+                const result = await response.json();
+                console.log('Screening result:', result);
+
+                if (response.ok) {
+                    showResults(result);
+                } else {
+                    // Fallback to local calculation if API fails
+                    console.warn('API submission failed, using local calculation');
+                    const totalScore = responses.reduce((sum, response) => sum + response.response, 0);
+                    const localResult = calculateLocalResults(totalScore);
+                    showResults(localResult);
+                }
+            } catch (error) {
+                console.error('Screening submission error:', error);
+                // Fallback to local calculation
+                const totalScore = responses.reduce((sum, response) => sum + response.response, 0);
+                const localResult = calculateLocalResults(totalScore);
+                showResults(localResult);
+            }
+        }
+
+        function calculateLocalResults(totalScore) {
+            let severity, recommendations, nextSteps;
+            
+            if (currentScreeningType === 'phq9') {
+                if (totalScore <= 4) {
+                    severity = 'Minimal';
+                    recommendations = 'Your responses suggest minimal depression symptoms. Continue with healthy lifestyle habits and regular self-care.';
+                    nextSteps = 'Maintain your current wellness routine and consider preventive mental health practices.';
+                } else if (totalScore <= 9) {
+                    severity = 'Mild';
+                    recommendations = 'Your responses suggest mild depression symptoms. Consider speaking with a healthcare provider or counselor for support.';
+                    nextSteps = 'Schedule a consultation with a mental health professional to discuss your symptoms and develop coping strategies.';
+                } else if (totalScore <= 14) {
+                    severity = 'Moderate';
+                    recommendations = 'Your responses suggest moderate depression symptoms. We recommend scheduling an appointment with a mental health professional.';
+                    nextSteps = 'Book an appointment with a therapist or counselor. Consider therapy, lifestyle changes, and possibly medication evaluation.';
+                } else if (totalScore <= 19) {
+                    severity = 'Moderately Severe';
+                    recommendations = 'Your responses suggest moderately severe depression symptoms. Please consider seeking professional help soon.';
+                    nextSteps = 'Seek immediate professional help. Consider therapy, medication evaluation, and building a strong support network.';
+                } else {
+                    severity = 'Severe';
+                    recommendations = 'Your responses suggest severe depression symptoms. We strongly recommend seeking immediate professional help.';
+                    nextSteps = 'Contact a mental health professional immediately. If you have thoughts of self-harm, please call emergency services or a crisis hotline.';
+                }
+            } else if (currentScreeningType === 'gad7') {
+                if (totalScore <= 4) {
+                    severity = 'Minimal';
+                    recommendations = 'Your responses suggest minimal anxiety symptoms. Continue with stress management and self-care practices.';
+                    nextSteps = 'Maintain healthy coping strategies and continue regular self-care routines.';
+                } else if (totalScore <= 9) {
+                    severity = 'Mild';
+                    recommendations = 'Your responses suggest mild anxiety symptoms. Consider relaxation techniques and speaking with a counselor if symptoms persist.';
+                    nextSteps = 'Practice stress reduction techniques like mindfulness, deep breathing, or regular exercise. Consider counseling if symptoms worsen.';
+                } else if (totalScore <= 14) {
+                    severity = 'Moderate';
+                    recommendations = 'Your responses suggest moderate anxiety symptoms. We recommend consulting with a mental health professional for coping strategies.';
+                    nextSteps = 'Schedule an appointment with a therapist to learn anxiety management techniques and develop a treatment plan.';
+                } else {
+                    severity = 'Severe';
+                    recommendations = 'Your responses suggest severe anxiety symptoms. Please consider seeking professional help for proper evaluation and treatment.';
+                    nextSteps = 'Seek immediate professional help. Consider therapy, medication evaluation, and crisis support if needed.';
+                }
+            } else {
+                // Wellness check
+                const avgScore = totalScore / questions.length;
+                if (avgScore <= 1.5) {
+                    severity = 'Excellent';
+                    recommendations = 'You\'re doing great! Keep up the positive habits and continue taking care of your mental health.';
+                    nextSteps = 'Continue your current wellness practices and consider sharing your strategies with others.';
+                } else if (avgScore <= 2.5) {
+                    severity = 'Good';
+                    recommendations = 'Your wellness is generally good. Consider maintaining your current self-care routine and addressing any specific concerns.';
+                    nextSteps = 'Maintain your current routine and consider adding new wellness activities to further improve your mental health.';
+                } else if (avgScore <= 3.5) {
+                    severity = 'Fair';
+                    recommendations = 'Your wellness could use some attention. Consider implementing stress reduction techniques and reaching out for support if needed.';
+                    nextSteps = 'Focus on improving sleep, exercise, and stress management. Consider speaking with a counselor for additional support.';
+                } else {
+                    severity = 'Needs Attention';
+                    recommendations = 'Your wellness indicators suggest you may benefit from additional support. Consider speaking with a healthcare provider or counselor.';
+                    nextSteps = 'Schedule an appointment with a healthcare provider or mental health professional to discuss your concerns and develop a wellness plan.';
+                }
+            }
+            
+            return {
+                total_score: totalScore,
+                severity_level: severity,
+                recommendations: recommendations,
+                next_steps: nextSteps
+            };
+        }
+
+        async function showResults(result) {
+            // Save results to backend first
+            await saveScreeningResults(result);
+            
+            document.getElementById('screeningForm').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            // Update results display
+            document.getElementById('totalScore').textContent = result.total_score;
+            document.getElementById('severityLevel').textContent = result.severity_level;
+            document.getElementById('severityDescription').textContent = result.description;
+            
+            // Update recommendations
+            const recommendationsElement = document.getElementById('recommendations');
+            if (result.recommendations && result.recommendations.length > 0) {
+                recommendationsElement.innerHTML = result.recommendations.map(rec => `<li>${rec}</li>`).join('');
+            }
+            
+            // Update next steps
+            const nextStepsElement = document.getElementById('nextSteps');
+            if (result.next_steps) {
+                nextStepsElement.innerHTML = `<p>${result.next_steps}</p>`;
+            }
+            
+            // Set severity description and color
+            const severityContainer = document.querySelector('.severity-level');
+            switch (result.severity_level.toLowerCase()) {
+                case 'minimal':
+                    severityContainer.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                    break;
+                case 'mild':
+                    severityContainer.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
+                    break;
+                case 'moderate':
+                    severityContainer.style.background = 'linear-gradient(135deg, #f97316, #ea580c)';
+                    break;
+                case 'moderately severe':
+                case 'severe':
+                    severityContainer.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                    break;
+            }
+        }
+        
+        // Save screening results to backend
+        async function saveScreeningResults(result) {
+            try {
+                const authToken = localStorage.getItem('authToken');
+                if (!authToken) {
+                    console.log('No auth token, skipping result save');
+                    return;
+                }
+                
+                const screeningData = {
+                    screening_type: currentScreeningType.toUpperCase(),
+                    score: result.total_score,
+                    severity_level: result.severity_level,
+                    responses: result.responses || {},
+                    recommendations: result.recommendations || [],
+                    next_steps: result.next_steps || ''
+                };
+                
+                const response = await fetch('http://localhost:8000/api/screening/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(screeningData)
+                });
+                
+                if (response.ok) {
+                    const savedResult = await response.json();
+                    console.log('Screening results saved successfully:', savedResult);
+                } else {
+                    console.error('Failed to save screening results:', response.status);
+                }
+            } catch (error) {
+                console.error('Error saving screening results:', error);
+            }
+        }
+
+        function retakeScreening() {
+            document.getElementById('screeningResults').style.display = 'none';
+            document.getElementById('screeningSelection').style.display = 'block';
+        }
+
+        function bookAppointment() {
+            window.location.href = 'appointments.html';
+        }
+
+        function openChat() {
+            window.location.href = 'chat.html';
+        }
+
+        function viewResources() {
+            window.location.href = 'resources.html';
+        }
+    </script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

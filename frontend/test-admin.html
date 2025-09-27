@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Test - CalmCloud</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #3730a3;
+        }
+        .success {
+            background: #10b981;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .error {
+            background: #ef4444;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .info {
+            background: #3b82f6;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        pre {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 CalmCloud Admin Setup & Test</h1>
+        
+        <div id="status"></div>
+        
+        <h3>Step 1: Create Admin User</h3>
+        <button onclick="createAdminUser()">Create Admin User</button>
+        
+        <h3>Step 2: Test Admin Login</h3>
+        <button onclick="testAdminLogin()">Test Admin Login</button>
+        
+        <h3>Step 3: Clear Storage & Test Redirect</h3>
+        <button onclick="clearStorage()">Clear Local Storage</button>
+        <button onclick="testRedirect()">Test Role-Based Redirect</button>
+        
+        <h3>Debug Info</h3>
+        <button onclick="showDebugInfo()">Show Current Storage</button>
+        
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="${type}">${message}</div>`;
+        }
+
+        function showOutput(content) {
+            const outputDiv = document.getElementById('output');
+            outputDiv.innerHTML = `<pre>${content}</pre>`;
+        }
+
+        async function createAdminUser() {
+            try {
+                showStatus('Creating admin user...', 'info');
+                
+                const response = await fetch('http://localhost:8000/api/auth/create-admin-user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus(`✅ ${data.message}`, 'success');
+                    showOutput(JSON.stringify(data, null, 2));
+                } else {
+                    showStatus(`❌ Error: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Network Error: ${error.message}`, 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        async function testAdminLogin() {
+            try {
+                showStatus('Testing admin login...', 'info');
+                
+                const response = await fetch('http://localhost:8000/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@calmcloud.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus('✅ Admin login successful!', 'success');
+                    
+                    // Store the data like the real login form does
+                    localStorage.setItem('authToken', data.access_token);
+                    localStorage.setItem('userEmail', 'admin@calmcloud.com');
+                    
+                    if (data.user) {
+                        localStorage.setItem('userRole', data.user.role);
+                        localStorage.setItem('userName', data.user.full_name);
+                        localStorage.setItem('userId', data.user.id);
+                    }
+                    
+                    showOutput(JSON.stringify(data, null, 2));
+                    
+                    // Test redirect logic
+                    const userRole = data.user ? data.user.role : 'student';
+                    const redirectUrl = userRole === 'admin' ? 'admin.html' : 'dashboard.html';
+                    showStatus(`✅ Login successful! Should redirect to: ${redirectUrl}`, 'success');
+                    
+                } else {
+                    showStatus(`❌ Login failed: ${data.detail}`, 'error');
+                    showOutput(JSON.stringify(data, null, 2));
+                }
+            } catch (error) {
+                showStatus(`❌ Network Error: ${error.message}`, 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        function clearStorage() {
+            localStorage.clear();
+            showStatus('✅ Local storage cleared', 'success');
+        }
+
+        function testRedirect() {
+            const userRole = localStorage.getItem('userRole');
+            if (userRole === 'admin') {
+                showStatus('✅ Admin role detected - redirecting to admin.html', 'success');
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 2000);
+            } else if (userRole) {
+                showStatus(`✅ User role: ${userRole} - redirecting to dashboard.html`, 'success');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            } else {
+                showStatus('❌ No user role found - please login first', 'error');
+            }
+        }
+
+        function showDebugInfo() {
+            const debugInfo = {
+                authToken: localStorage.getItem('authToken') ? 'Present' : 'Missing',
+                userEmail: localStorage.getItem('userEmail'),
+                userRole: localStorage.getItem('userRole'),
+                userName: localStorage.getItem('userName'),
+                userId: localStorage.getItem('userId')
+            };
+            
+            showOutput(JSON.stringify(debugInfo, null, 2));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CalmCloud</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </a>
+                <div class="admin-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="#dashboard" class="nav-link" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#users" class="nav-link" onclick="showSection('users')">
+                            <i class="fas fa-users"></i>
+                            <span>User Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#appointments" class="nav-link" onclick="showSection('appointments')">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Appointments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#forum" class="nav-link" onclick="showSection('forum')">
+                            <i class="fas fa-comments"></i>
+                            <span>Forum Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#resources" class="nav-link" onclick="showSection('resources')">
+                            <i class="fas fa-book"></i>
+                            <span>Resources</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#analytics" class="nav-link" onclick="showSection('analytics')">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name">Admin User</div>
+                        <div class="profile-role">System Administrator</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users text-primary"></i>
+                            <span>Active Users: <strong id="activeUsers">0</strong></span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-exclamation-triangle text-warning"></i>
+                            <span>Alerts: <strong id="systemAlerts">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary btn-sm" onclick="quickAdminLogin()" id="quickLoginBtn">
+                            <i class="fas fa-key"></i>
+                            Quick Login
+                        </button>
+                        <div class="auth-status" id="authStatus">
+                            <i class="fas fa-circle text-danger"></i>
+                            <span>Not Authenticated</span>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="testDataFetching()">
+                            <i class="fas fa-flask"></i>
+                            Test Data
+                        </button>
+                        <button class="btn btn-outline btn-sm" onclick="showDebugPanel()">
+                            <i class="fas fa-bug"></i>
+                            Debug
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="realTimeToggle" onclick="toggleRealTimeUpdates()">
+                            <i class="fas fa-pause"></i>
+                            Pause Updates
+                        </button>
+                        <button class="btn btn-outline" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section active">
+                <div class="section-content">
+                    <!-- Data Status Indicator -->
+                    <div class="data-status mock-data" id="dataStatus">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Using mock data - Login required for live data</span>
+                        <div class="live-indicator">DEMO</div>
+                    </div>
+                    
+                    <!-- Today's Activity Summary -->
+                    <div class="today-stats" id="todayStats" style="display: none;">
+                        <h4><i class="fas fa-calendar-day"></i> Today's Activity</h4>
+                        <div class="today-stats-grid">
+                            <div class="today-stat-item">
+                                <div class="today-stat-value" id="todayNewUsers">0</div>
+                                <div class="today-stat-label">New Users</div>
+                            </div>
+                            <div class="today-stat-item">
+                                <div class="today-stat-value" id="todayAppointments">0</div>
+                                <div class="today-stat-label">Appointments</div>
+                            </div>
+                            <div class="today-stat-item">
+                                <div class="today-stat-value" id="todayForumPosts">0</div>
+                                <div class="today-stat-label">Forum Posts</div>
+                            </div>
+                            <div class="today-stat-item">
+                                <div class="today-stat-value" id="todayChatSessions">0</div>
+                                <div class="today-stat-label">Chat Sessions</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Overview Cards -->
+                    <div class="overview-cards">
+                        <div class="overview-card">
+                            <div class="card-icon bg-primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 id="totalUsers">0</h3>
+                                <p>Total Users</p>
+                                <span class="card-trend positive">
+                                    <i class="fas fa-arrow-up"></i> +12% this month
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="overview-card">
+                            <div class="card-icon bg-success">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 id="totalAppointments">0</h3>
+                                <p>Appointments</p>
+                                <span class="card-trend positive">
+                                    <i class="fas fa-arrow-up"></i> +8% this week
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="overview-card">
+                            <div class="card-icon bg-info">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 id="forumPosts">0</h3>
+                                <p>Forum Posts</p>
+                                <span class="card-trend positive">
+                                    <i class="fas fa-arrow-up"></i> +15% today
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="overview-card">
+                            <div class="card-icon bg-warning">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 id="chatSessions">0</h3>
+                                <p>AI Chat Sessions</p>
+                                <span class="card-trend positive">
+                                    <i class="fas fa-arrow-up"></i> +25% today
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Row -->
+                    <div class="charts-row">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>User Registration Trends</h3>
+                                <div class="chart-actions">
+                                    <select id="registrationPeriod" onchange="updateRegistrationChart()">
+                                        <option value="7">Last 7 days</option>
+                                        <option value="30">Last 30 days</option>
+                                        <option value="90">Last 90 days</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="registrationChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Mental Health Assessments</h3>
+                                <div class="chart-actions">
+                                    <button class="btn btn-sm btn-outline" onclick="exportChart('assessment')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="assessmentChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="activity-section">
+                        <div class="section-header">
+                            <h3>Recent System Activity</h3>
+                            <button class="btn btn-outline btn-sm" onclick="viewAllActivity()">
+                                View All
+                            </button>
+                        </div>
+                        <div class="activity-list" id="recentActivity">
+                            <!-- Activity items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Users Section -->
+            <section id="users" class="admin-section">
+                <div class="section-content">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-outline" onclick="exportUsers()">
+                                <i class="fas fa-download"></i> Export Users
+                            </button>
+                            <button class="btn btn-primary" onclick="addNewUser()">
+                                <i class="fas fa-plus"></i> Add User
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- User Filters -->
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <label>Role:</label>
+                            <select id="userRoleFilter" onchange="filterUsers()">
+                                <option value="">All Roles</option>
+                                <option value="student">Students</option>
+                                <option value="counselor">Counselors</option>
+                                <option value="admin">Administrators</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Status:</label>
+                            <select id="userStatusFilter" onchange="filterUsers()">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Search:</label>
+                            <input type="text" id="userSearch" placeholder="Search users..." onkeyup="searchUsers()">
+                        </div>
+                    </div>
+                    
+                    <!-- Users Table -->
+                    <div class="table-container">
+                        <table class="admin-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <input type="checkbox" id="selectAllUsers" onchange="toggleSelectAll('users')">
+                                    </th>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Active</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td><input type="checkbox" value="1"></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar">A</div>
+                                            <div class="user-details">
+                                                <h4>Admin User</h4>
+                                                <p>admin@calmcloud.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-admin">admin</span></td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>Just now</td>
+                                    <td>2024-01-01</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-outline" onclick="editUser(1)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="deleteUser(1)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" value="2"></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar">J</div>
+                                            <div class="user-details">
+                                                <h4>John Student</h4>
+                                                <p>john.student@college.edu</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-student">student</span></td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2 hours ago</td>
+                                    <td>2024-01-15</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-outline" onclick="editUser(2)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="deleteUser(2)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" value="3"></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar">D</div>
+                                            <div class="user-details">
+                                                <h4>Dr. Sarah Wilson</h4>
+                                                <p>dr.wilson@calmcloud.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-counselor">counselor</span></td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>1 hour ago</td>
+                                    <td>2024-01-10</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-outline" onclick="editUser(3)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="deleteUser(3)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination-container">
+                        <div class="pagination-info">
+                            Showing <span id="usersStart">1</span> to <span id="usersEnd">10</span> of <span id="usersTotal">0</span> users
+                        </div>
+                        <div class="pagination" id="usersPagination">
+                            <!-- Pagination buttons will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Appointments Section -->
+            <section id="appointments" class="admin-section">
+                <div class="section-content">
+                    <div class="section-header">
+                        <h2>Appointment Management</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-outline" onclick="exportAppointments()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-primary" onclick="scheduleAppointment()">
+                                <i class="fas fa-plus"></i> Schedule Appointment
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Appointment Stats -->
+                    <div class="appointment-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="todayAppointments">0</h4>
+                                <p>Today's Appointments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="pendingAppointments">0</h4>
+                                <p>Pending Approval</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="completedAppointments">0</h4>
+                                <p>Completed This Week</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-danger">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="emergencyAppointments">0</h4>
+                                <p>Emergency Sessions</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Appointments Calendar/List View -->
+                    <div class="appointments-view">
+                        <div class="view-controls">
+                            <div class="view-tabs">
+                                <button class="tab-btn active" onclick="switchView('list')">
+                                    <i class="fas fa-list"></i> List View
+                                </button>
+                                <button class="tab-btn" onclick="switchView('calendar')">
+                                    <i class="fas fa-calendar"></i> Calendar View
+                                </button>
+                            </div>
+                            <div class="view-filters">
+                                <select id="appointmentStatusFilter" onchange="filterAppointments()">
+                                    <option value="">All Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="appointmentsList" class="appointments-list">
+                            <div class="loading-appointments">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading appointments...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Forum Management Section -->
+            <section id="forum" class="admin-section">
+                <div class="section-content">
+                    <div class="section-header">
+                        <h2>Forum Management</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-outline" onclick="moderationQueue()">
+                                <i class="fas fa-flag"></i> Moderation Queue
+                            </button>
+                            <button class="btn btn-primary" onclick="createCategory()">
+                                <i class="fas fa-plus"></i> New Category
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Forum Stats -->
+                    <div class="forum-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-comments"></i>
+                            <div>
+                                <h4 id="totalPosts">0</h4>
+                                <p>Total Posts</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-reply"></i>
+                            <div>
+                                <h4 id="totalReplies">0</h4>
+                                <p>Total Replies</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-flag"></i>
+                            <div>
+                                <h4 id="reportedPosts">0</h4>
+                                <p>Reported Posts</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-user-friends"></i>
+                            <div>
+                                <h4 id="activeMembers">0</h4>
+                                <p>Active Members</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Forum Categories -->
+                    <div class="forum-categories">
+                        <h3>Forum Categories</h3>
+                        <div class="categories-grid" id="forumCategories">
+                            <div class="category-card">
+                                <div class="category-header">
+                                    <div class="category-icon bg-primary">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Mental Health Support</h4>
+                                        <p>General mental health discussions</p>
+                                    </div>
+                                </div>
+                                <div class="category-stats">
+                                    <span class="stat-item">45 posts</span>
+                                    <span class="stat-item">128 replies</span>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-outline">Manage</button>
+                                </div>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-header">
+                                    <div class="category-icon bg-success">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Academic Stress</h4>
+                                        <p>Study-related stress and anxiety</p>
+                                    </div>
+                                </div>
+                                <div class="category-stats">
+                                    <span class="stat-item">32 posts</span>
+                                    <span class="stat-item">89 replies</span>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-outline">Manage</button>
+                                </div>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-header">
+                                    <div class="category-icon bg-info">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Peer Support</h4>
+                                        <p>Student-to-student support</p>
+                                    </div>
+                                </div>
+                                <div class="category-stats">
+                                    <span class="stat-item">28 posts</span>
+                                    <span class="stat-item">67 replies</span>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-outline">Manage</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Posts -->
+                    <div class="recent-posts">
+                        <h3>Recent Posts</h3>
+                        <div class="posts-list" id="recentPosts">
+                            <div class="post-item">
+                                <div class="post-author">
+                                    <div class="author-avatar">A</div>
+                                    <div class="author-info">
+                                        <h5>Anonymous User</h5>
+                                        <span class="post-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>Dealing with exam anxiety</h4>
+                                    <p>Looking for advice on managing stress during finals week...</p>
+                                </div>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-reply"></i> 5 replies</span>
+                                    <span><i class="fas fa-heart"></i> 12 likes</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="btn btn-sm btn-outline">View</button>
+                                    <button class="btn btn-sm btn-outline">Moderate</button>
+                                </div>
+                            </div>
+                            <div class="post-item">
+                                <div class="post-author">
+                                    <div class="author-avatar">S</div>
+                                    <div class="author-info">
+                                        <h5>Sarah M.</h5>
+                                        <span class="post-time">4 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <h4>Meditation techniques that work</h4>
+                                    <p>Sharing some mindfulness practices that have helped me...</p>
+                                </div>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-reply"></i> 8 replies</span>
+                                    <span><i class="fas fa-heart"></i> 20 likes</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="btn btn-sm btn-outline">View</button>
+                                    <button class="btn btn-sm btn-outline">Moderate</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Resources Section -->
+            <section id="resources" class="admin-section">
+                <div class="section-content">
+                    <div class="section-header">
+                        <h2>Resource Management</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-outline" onclick="exportResources()">
+                                <i class="fas fa-download"></i> Export Resources
+                            </button>
+                            <button class="btn btn-primary" onclick="addNewResource()">
+                                <i class="fas fa-plus"></i> Add Resource
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Resource Stats -->
+                    <div class="resource-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="totalResources">0</h4>
+                                <p>Total Resources</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="resourceViews">0</h4>
+                                <p>Total Views</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-info">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="popularResources">0</h4>
+                                <p>Popular This Week</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="pendingResources">0</h4>
+                                <p>Pending Review</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Resource Categories -->
+                    <div class="resource-categories">
+                        <h3>Resource Categories</h3>
+                        <div class="categories-grid" id="resourceCategories">
+                            <div class="category-card">
+                                <div class="category-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="category-info">
+                                    <h4>Mental Health</h4>
+                                    <p>Articles and guides on mental wellness</p>
+                                    <span class="resource-count">24 resources</span>
+                                </div>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="category-info">
+                                    <h4>Academic Support</h4>
+                                    <p>Study tips and academic resources</p>
+                                    <span class="resource-count">18 resources</span>
+                                </div>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="category-info">
+                                    <h4>Social Support</h4>
+                                    <p>Community and relationship resources</p>
+                                    <span class="resource-count">12 resources</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Resources -->
+                    <div class="recent-resources">
+                        <h3>Recent Resources</h3>
+                        <div class="resources-table">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Views</th>
+                                        <th>Status</th>
+                                        <th>Date Added</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resourcesTableBody">
+                                    <tr>
+                                        <td>
+                                            <div class="resource-title">
+                                                <i class="fas fa-book text-primary"></i>
+                                                <span>Understanding Anxiety Disorders</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-primary">Mental Health</span></td>
+                                        <td>1,245</td>
+                                        <td><span class="status-badge status-active">Published</span></td>
+                                        <td>2024-01-15</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline" onclick="editResource(1)">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" onclick="deleteResource(1)">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="resource-title">
+                                                <i class="fas fa-video text-success"></i>
+                                                <span>Mindfulness Meditation Guide</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-success">Wellness</span></td>
+                                        <td>892</td>
+                                        <td><span class="status-badge status-active">Published</span></td>
+                                        <td>2024-01-12</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline" onclick="editResource(2)">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" onclick="deleteResource(2)">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="resource-title">
+                                                <i class="fas fa-file-pdf text-danger"></i>
+                                                <span>Crisis Support Handbook</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-danger">Emergency</span></td>
+                                        <td>567</td>
+                                        <td><span class="status-badge status-active">Published</span></td>
+                                        <td>2024-01-10</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline" onclick="editResource(3)">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" onclick="deleteResource(3)">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Analytics Section -->
+            <section id="analytics" class="admin-section">
+                <div class="section-content">
+                    <div class="section-header">
+                        <h2>Analytics & Reports</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-outline" onclick="generateReport()">
+                                <i class="fas fa-file-pdf"></i> Generate Report
+                            </button>
+                            <button class="btn btn-primary" onclick="scheduleReport()">
+                                <i class="fas fa-calendar-plus"></i> Schedule Report
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Analytics Dashboard -->
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>User Engagement</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="engagementChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Mental Health Trends</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="trendsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Platform Usage</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="usageChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Crisis Interventions</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="crisisChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Settings Section -->
+            <section id="settings" class="admin-section">
+                <div class="section-content">
+                    <div class="section-header">
+                        <h2>System Settings</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-success" onclick="saveSettings()">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Settings Tabs -->
+                    <div class="settings-tabs">
+                        <button class="tab-btn active" onclick="switchSettingsTab('general')">General</button>
+                        <button class="tab-btn" onclick="switchSettingsTab('security')">Security</button>
+                        <button class="tab-btn" onclick="switchSettingsTab('notifications')">Notifications</button>
+                        <button class="tab-btn" onclick="switchSettingsTab('backup')">Backup</button>
+                    </div>
+                    
+                    <!-- Settings Content -->
+                    <div class="settings-content">
+                        <div id="generalSettings" class="settings-panel active">
+                            <h3>General Settings</h3>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>Platform Name</label>
+                                    <input type="text" id="platformName" value="CalmCloud">
+                                </div>
+                                <div class="form-group">
+                                    <label>Support Email</label>
+                                    <input type="email" id="supportEmail" value="support@calmcloud.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Emergency Hotline</label>
+                                    <input type="tel" id="emergencyHotline" value="9152987821">
+                                </div>
+                                <div class="form-group">
+                                    <label>Maintenance Mode</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="maintenanceMode">
+                                        <label for="maintenanceMode"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="securitySettings" class="settings-panel">
+                            <h3>Security Settings</h3>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>Session Timeout (minutes)</label>
+                                    <input type="number" id="sessionTimeout" value="30">
+                                </div>
+                                <div class="form-group">
+                                    <label>Password Requirements</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" checked> Minimum 8 characters</label>
+                                        <label><input type="checkbox" checked> Require uppercase</label>
+                                        <label><input type="checkbox" checked> Require numbers</label>
+                                        <label><input type="checkbox"> Require special characters</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Two-Factor Authentication</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="twoFactorAuth">
+                                        <label for="twoFactorAuth"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="notificationsSettings" class="settings-panel">
+                            <h3>Notification Settings</h3>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>Email Notifications</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="emailNotifications" checked>
+                                        <label for="emailNotifications"></label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>SMS Notifications</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="smsNotifications">
+                                        <label for="smsNotifications"></label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Crisis Alert Notifications</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="crisisAlerts" checked>
+                                        <label for="crisisAlerts"></label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>System Maintenance Notifications</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="maintenanceNotifications" checked>
+                                        <label for="maintenanceNotifications"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="backupSettings" class="settings-panel">
+                            <h3>Backup & Recovery</h3>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>Automatic Backups</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="autoBackups" checked>
+                                        <label for="autoBackups"></label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Backup Frequency</label>
+                                    <select id="backupFrequency">
+                                        <option value="daily">Daily</option>
+                                        <option value="weekly" selected>Weekly</option>
+                                        <option value="monthly">Monthly</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Backup Retention (days)</label>
+                                    <input type="number" id="backupRetention" value="30">
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Backup</label>
+                                    <p class="backup-info">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        Last backup completed: <strong>Today at 2:00 AM</strong>
+                                    </p>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-outline" onclick="createBackup()">
+                                        <i class="fas fa-download"></i> Create Backup Now
+                                    </button>
+                                    <button type="button" class="btn btn-outline" onclick="restoreBackup()">
+                                        <i class="fas fa-upload"></i> Restore from Backup
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Modals -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="userModalTitle">Add New User</h3>
+                <button class="modal-close" onclick="closeModal('userModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="userEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="userRole" required>
+                                <option value="student">Student</option>
+                                <option value="counselor">Counselor</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="userStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('userModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveUser()">Save User</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/admin_complete.js"></script>
+</body>
+</html>

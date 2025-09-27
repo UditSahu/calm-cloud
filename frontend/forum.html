@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Support Community - CalmCloud</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/forum.css">
+    <style>
+        /* Ensure modal styles are loaded */
+        .post-modal * {
+            box-sizing: border-box;
+        }
+        
+        /* Fix any missing button styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-outline:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Ensure form elements have proper styling */
+        .form-input, .form-textarea {
+            box-sizing: border-box;
+        }
+        
+        /* Fix modal z-index issues */
+        .post-modal {
+            z-index: 9999;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="js/config.js"></script>
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="forum.html" class="nav-link active">Community</a></li>
+                    <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="journal.html" class="nav-link">Journal</a></li>
+                    <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Forum Hero Section -->
+    <section class="forum-hero">
+        <div class="container">
+            <div class="forum-hero-grid">
+                <!-- Illustration Side -->
+                <div class="hero-illustration">
+                    <img src="img/img.png" alt="Feeling under the weather illustration" class="hero-image">
+                </div>
+
+                <!-- Content Side -->
+                <div class="forum-hero-content">
+                    <h1>Feeling under the weather?</h1>
+                    <p>Someone's here to listen, share today.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" onclick="joinCommunity()">Join Community</button>
+                        <button class="btn btn-outline btn-large" onclick="browsePosts()">Browse Posts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Guidelines -->
+    <section class="community-guidelines">
+        <div class="container">
+            <div class="guidelines-content">
+                <h2>Community Guidelines</h2>
+                <div class="guidelines-grid">
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Be Kind & Supportive</h3>
+                        <p>Treat everyone with respect and empathy. We're all here to support each other.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <h3>Respect Privacy</h3>
+                        <p>Don't share personal information. Use anonymous usernames and respect others' privacy.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Stay Safe</h3>
+                        <p>Report concerning content. Our moderators are here to keep the community safe.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Share Constructively</h3>
+                        <p>Share experiences and coping strategies that might help others in similar situations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forum Categories -->
+    <section class="forum-categories">
+        <div class="container">
+            <h2 class="section-title">Discussion Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #007bff;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>General Support</h3>
+                            <p>General mental health discussions and peer support</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">124</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">18</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Feeling overwhelmed with college...</span>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('general')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #28a745;">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Anxiety & Stress</h3>
+                            <p>Share coping strategies and support for anxiety</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">89</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Breathing exercises that actually work</span>
+                            <span class="activity-time">4 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('anxiety')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #fd7e14;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Academic Pressure</h3>
+                            <p>Study stress, exams, and academic concerns</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">67</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">How to manage exam anxiety?</span>
+                            <span class="activity-time">6 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('academic')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #6f42c1;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Relationships</h3>
+                            <p>Family, friends, and relationship support</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">45</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Setting boundaries with family</span>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('relationships')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #20c997;">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Self-Care & Wellness</h3>
+                            <p>Wellness tips, self-care routines, and healthy habits</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">78</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">15</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Morning routines that changed my life</span>
+                            <span class="activity-time">3 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('wellness')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #dc3545;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Crisis Support</h3>
+                            <p>Immediate support for mental health crises</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Monitored</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Resources for immediate help</span>
+                            <span class="activity-time">5 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="viewCategory('crisis')">Get Support</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Posts -->
+    <section class="recent-posts">
+        <div class="container">
+            <div class="posts-header">
+                <h2 class="section-title">Recent Discussions</h2>
+                <button class="btn btn-primary" onclick="createPost()">
+                    <i class="fas fa-plus"></i>
+                    New Post
+                </button>
+            </div>
+            <div class="posts-list">
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="post-info">
+                            <h4>Anonymous Student</h4>
+                            <span class="post-time">2 hours ago</span>
+                            <span class="post-category">General Support</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3>Feeling overwhelmed with everything</h3>
+                        <p>I've been struggling to keep up with my coursework and feeling really anxious about the future. Does anyone have advice on managing overwhelming feelings?</p>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat">
+                            <i class="fas fa-comments"></i>
+                            12 replies
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-heart"></i>
+                            8 helpful
+                        </span>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewPost(1)">View Discussion</button>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="post-info">
+                            <h4>Wellness Warrior</h4>
+                            <span class="post-time">4 hours ago</span>
+                            <span class="post-category">Self-Care</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3>Breathing exercises that actually work</h3>
+                        <p>I wanted to share some breathing techniques that have really helped me manage anxiety. The 4-7-8 technique has been a game-changer for me...</p>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat">
+                            <i class="fas fa-comments"></i>
+                            7 replies
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-heart"></i>
+                            15 helpful
+                        </span>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewPost(2)">View Discussion</button>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="post-info">
+                            <h4>Study Buddy</h4>
+                            <span class="post-time">6 hours ago</span>
+                            <span class="post-category">Academic Pressure</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3>How to manage exam anxiety?</h3>
+                        <p>With finals coming up, I'm getting really anxious about exams. My mind goes blank during tests even though I know the material. Any tips?</p>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat">
+                            <i class="fas fa-comments"></i>
+                            9 replies
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-heart"></i>
+                            6 helpful
+                        </span>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewPost(3)">View Discussion</button>
+                </div>
+            </div>
+            <div class="posts-pagination">
+                <button class="btn btn-outline" onclick="loadMorePosts()" id="loadMoreBtn">Load More Posts</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moderator Team -->
+    <section class="moderator-team">
+        <div class="container">
+            <h2 class="section-title">Our Moderation Team</h2>
+            <p class="section-subtitle">Trained volunteers and professionals ensure a safe, supportive environment</p>
+            <div class="moderators-grid">
+                <div class="moderator-card">
+                    <div class="moderator-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Student Volunteers</h3>
+                    <p>Trained peer supporters who understand student experiences</p>
+                    <div class="moderator-stats">
+                        <span>12 Active Volunteers</span>
+                    </div>
+                </div>
+                <div class="moderator-card">
+                    <div class="moderator-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Mental Health Professionals</h3>
+                    <p>Licensed counselors providing expert guidance and crisis intervention</p>
+                    <div class="moderator-stats">
+                        <span>5 Licensed Professionals</span>
+                    </div>
+                </div>
+                <div class="moderator-card">
+                    <div class="moderator-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Monitoring</h3>
+                    <p>Round-the-clock moderation to ensure safety and appropriate content</p>
+                    <div class="moderator-stats">
+                        <span>Always Available</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Support -->
+    <section class="emergency-section">
+        <div class="container">
+            <div class="emergency-header">
+                <div class="emergency-badge">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Crisis Support Available</span>
+                </div>
+                <h2>Need Immediate Help?</h2>
+                <p>If you're experiencing a mental health crisis or having thoughts of self-harm, please reach out immediately. You're not alone.</p>
+            </div>
+            
+            <div class="emergency-grid">
+                <div class="emergency-card primary">
+                    <div class="card-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>National Crisis Helpline</h3>
+                        <a href="tel:9152987821" class="emergency-number">9152987821</a>
+                        <p class="card-description">Vandrevala Foundation - Available 24/7</p>
+                        <span class="availability-badge">Always Available</span>
+                    </div>
+                </div>
+                
+                <div class="emergency-card secondary">
+                    <div class="card-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Campus Counseling</h3>
+                        <a href="tel:+911234567890" class="emergency-number">+91 123 456 7890</a>
+                        <p class="card-description">On-campus mental health professionals</p>
+                        <span class="availability-badge">Mon-Fri, 9 AM - 6 PM</span>
+                    </div>
+                </div>
+                
+                <div class="emergency-card tertiary">
+                    <div class="card-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Online Chat Support</h3>
+                        <a href="chat.html" class="emergency-link">Start Chat</a>
+                        <p class="card-description">AI-powered immediate support and guidance</p>
+                        <span class="availability-badge">Instant Response</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="emergency-actions">
+                <a href="emergency.html" class="btn btn-danger btn-large emergency-btn">
+                    <i class="fas fa-heart"></i>
+                    Get Emergency Support
+                </a>
+                <a href="resources.html" class="btn btn-outline btn-large">
+                    <i class="fas fa-book"></i>
+                    Crisis Resources
+                </a>
+            </div>
+            
+            <div class="emergency-note">
+                <i class="fas fa-info-circle"></i>
+                <p>If you're in immediate danger, please call your local emergency services (911 in US, 112 in India) or go to your nearest emergency room.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>CalmCloud</span>
+                    </div>
+                    <p>Your Mind Deserves Care. Find comfort, guidance, and tools to heal, grow, and thrive.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="/chat.html">AI Assistant</a></li>
+                        <li><a href="/assessment.html">Mental Health Assessment</a></li>
+                        <li><a href="/forum.html">Community Support</a></li>
+                        <li><a href="/resources.html">Educational Resources</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/journal.html">Personal Journal</a></li>
+                        <li><a href="/mood-tracker.html">Mood Tracking</a></li>
+                        <li><a href="/meditation.html">Guided Meditation</a></li>
+                        <li><a href="/crisis-support.html">Crisis Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about.html">About Us</a></li>
+                        <li><a href="/how-it-works.html">How It Works</a></li>
+                        <li><a href="/sitemap.html">Site Map</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <ul>
+                        <li><a href="tel:9152987821">Vandrevala Foundation</a></li>
+                        <li><a href="tel:108">Emergency Services</a></li>
+                        <li><a href="/crisis-resources.html">Crisis Resources</a></li>
+                        <li><a href="/find-therapist.html">Find a Therapist</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 CalmCloud | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Forum functionality
+        let posts = [];
+        let categories = [];
+        
+        // Load forum data from backend
+        async function loadForumData() {
+            try {
+                // Load categories first
+                const categoriesResponse = await fetch(buildApiUrl('/api/forum/categories'));
+                if (categoriesResponse.ok) {
+                    categories = await categoriesResponse.json();
+                    console.log('Categories loaded:', categories);
+                    updateCategoryDropdown();
+                } else {
+                    // Initialize categories if they don't exist
+                    await initializeCategories();
+                }
+                
+                // Load posts with pagination support
+                await loadPosts(0, 10);
+                
+            } catch (error) {
+                console.error('Error loading forum data:', error);
+                loadMockPosts();
+            }
+        }
+
+        // Initialize default categories
+        async function initializeCategories() {
+            try {
+                const response = await fetch(buildApiUrl('/api/forum/init-categories'), {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Reload categories after initialization
+                    const categoriesResponse = await fetch(buildApiUrl('/api/forum/categories'));
+                    if (categoriesResponse.ok) {
+                        categories = await categoriesResponse.json();
+                        updateCategoryDropdown();
+                    }
+                }
+            } catch (error) {
+                console.error('Error initializing categories:', error);
+            }
+        }
+
+        // Load posts with pagination
+        async function loadPosts(skip = 0, limit = 10, categoryId = null) {
+            try {
+                let url = buildApiUrl(`/api/forum/posts?skip=${skip}&limit=${limit}`);
+                if (categoryId) {
+                    url += `&category_id=${categoryId}`;
+                }
+                
+                const response = await fetch(url);
+                if (response.ok) {
+                    const newPosts = await response.json();
+                    
+                    // Transform backend data to match frontend format
+                    const transformedPosts = await Promise.all(newPosts.map(async post => {
+                        // Get reply count for each post
+                        let replyCount = 0;
+                        try {
+                            const repliesResponse = await fetch(buildApiUrl(`/api/forum/posts/${post.id}/replies`));
+                            if (repliesResponse.ok) {
+                                const replies = await repliesResponse.json();
+                                replyCount = replies.length;
+                            }
+                        } catch (error) {
+                            console.error('Error loading reply count for post', post.id, error);
+                        }
+
+                        return {
+                            id: post.id,
+                            title: post.title,
+                            content: post.content,
+                            author: post.is_anonymous ? "Anonymous" : "User",
+                            category: getCategoryName(post.category_id),
+                            time: getTimeAgo(new Date(post.created_at)),
+                            replies: replyCount,
+                            helpful: post.like_count || 0,
+                            view_count: post.view_count || 0
+                        };
+                    }));
+                    
+                    if (skip === 0) {
+                        // First load - replace posts
+                        posts = transformedPosts;
+                    } else {
+                        // Load more - append posts
+                        posts = [...posts, ...transformedPosts];
+                    }
+                    
+                    displayPosts(posts);
+                    
+                    // Update load more button visibility
+                    const loadMoreBtn = document.querySelector('.posts-pagination button');
+                    if (loadMoreBtn) {
+                        loadMoreBtn.style.display = newPosts.length < limit ? 'none' : 'block';
+                        loadMoreBtn.onclick = () => loadMorePosts();
+                    }
+                    
+                    return transformedPosts.length;
+                } else {
+                    throw new Error('Failed to load posts');
+                }
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                if (skip === 0) {
+                    loadMockPosts();
+                }
+                return 0;
+            }
+        }
+
+        // Load more posts
+        let currentSkip = 0;
+        async function loadMorePosts() {
+            currentSkip += 10;
+            const loadedCount = await loadPosts(currentSkip, 10);
+            
+            if (loadedCount > 0) {
+                showNotification(`Loaded ${loadedCount} more posts`, 'success');
+            } else {
+                showNotification('No more posts to load', 'info');
+                document.querySelector('.posts-pagination button').style.display = 'none';
+            }
+        }
+
+        // Get category name by ID
+        function getCategoryName(categoryId) {
+            const category = categories.find(cat => cat.id === categoryId);
+            return category ? category.name : 'General Support';
+        }
+
+        // Update category dropdown in post creation modal
+        function updateCategoryDropdown() {
+            // This will be called when creating the modal
+        }
+
+        // Utility function for time formatting
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMins / 60);
+            const diffDays = Math.floor(diffHours / 24);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
+            if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+            if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+            
+            return date.toLocaleDateString();
+        }
+        
+        // Fallback mock data
+        function loadMockPosts() {
+            posts = [
+                {
+                    id: 1,
+                    title: "Dealing with exam anxiety",
+                    content: "I've been struggling with severe anxiety during exams. My heart races and I can't think clearly. Has anyone found effective techniques to manage this?",
+                    author: "Anonymous",
+                    category: "Anxiety & Stress",
+                    time: "2 hours ago",
+                    replies: 12,
+                    helpful: 8,
+                    tags: ["anxiety", "exams", "stress"]
+                },
+                {
+                    id: 2,
+                    title: "Study tips for better focus",
+                    content: "I find it hard to concentrate while studying. My mind keeps wandering. What techniques have helped you stay focused?",
+                    author: "FocusSeeker",
+                    category: "Academic Pressure",
+                    time: "4 hours ago",
+                    replies: 7,
+                    helpful: 15,
+                    tags: ["study", "focus", "concentration"]
+                },
+                {
+                    id: 3,
+                    title: "How to manage exam anxiety?",
+                    content: "With finals coming up, I'm getting really anxious about exams. My mind goes blank during tests even though I know the material. Any tips?",
+                    author: "Study Buddy",
+                    category: "Academic Pressure",
+                    time: "6 hours ago",
+                    replies: 9,
+                    helpful: 6,
+                    tags: ["anxiety", "exams", "tips"]
+                }
+            ];
+            
+            // Load and merge saved posts from localStorage
+            try {
+                const savedPosts = JSON.parse(localStorage.getItem('forumPosts') || '[]');
+                if (savedPosts.length > 0) {
+                    // Add saved posts to the beginning
+                    posts = [...savedPosts, ...posts];
+                }
+            } catch (error) {
+                console.error('Error loading saved posts:', error);
+            }
+            
+            displayPosts(posts);
+        }
+
+        async function joinCommunity() {
+            // Check if user is logged in
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                // Verify token is still valid
+                try {
+                    const response = await fetch(buildApiUrl('/api/users/me'), {
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        showNotification('Welcome to the community! You can now participate in discussions.', 'success');
+                        // Enable posting features
+                        const createPostBtn = document.querySelector('.btn[onclick="createPost()"]');
+                        if (createPostBtn) {
+                            createPostBtn.style.display = 'inline-flex';
+                        }
+                    } else {
+                        // Token invalid, redirect to login
+                        localStorage.removeItem('authToken');
+                        localStorage.removeItem('userRole');
+                        showNotification('Please login to join the community', 'warning');
+                        window.location.href = 'login.html';
+                    }
+                } catch (error) {
+                    showNotification('Please login to join the community', 'warning');
+                    window.location.href = 'login.html';
+                }
+            } else {
+                showNotification('Please login or register to join the community', 'info');
+                window.location.href = 'login.html';
+            }
+        }
+
+        function browsePosts() {
+            window.location.href = 'discussions.html';
+        }
+
+        function viewCategory(category) {
+            // Filter posts by category
+            const filteredPosts = posts.filter(post => 
+                post.category.toLowerCase().includes(category.toLowerCase())
+            );
+            
+            // Update the posts display
+            displayPosts(filteredPosts);
+            
+            // Scroll to posts section
+            document.querySelector('.recent-posts').scrollIntoView({ behavior: 'smooth' });
+            
+            showNotification(`Showing ${filteredPosts.length} posts in ${category} category`, 'info');
+        }
+
+        async function createPost() {
+            // Check authentication first
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                showNotification('Please login to create a post', 'warning');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Verify token is still valid
+            try {
+                const authCheck = await fetch(buildApiUrl('/api/users/me'), {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!authCheck.ok) {
+                    showNotification('Your session has expired. Please login again.', 'warning');
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userRole');
+                    window.location.href = 'login.html';
+                    return;
+                }
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                showNotification('Unable to verify authentication. Please try logging in again.', 'error');
+                return;
+            }
+
+            // Ensure categories are loaded
+            if (categories.length === 0) {
+                showNotification('Loading categories...', 'info');
+                try {
+                    const response = await fetch(buildApiUrl('/api/forum/categories'));
+                    if (response.ok) {
+                        categories = await response.json();
+                    } else {
+                        // Initialize categories if they don't exist
+                        await initializeCategories();
+                    }
+                } catch (error) {
+                    console.error('Error loading categories:', error);
+                    showNotification('Error loading categories. Please try again.', 'error');
+                    return;
+                }
+            }
+
+            // Create category options
+            let categoryOptions = '';
+            if (categories.length > 0) {
+                categoryOptions = categories.map(cat => 
+                    `<option value="${cat.id}">${cat.name}</option>`
+                ).join('');
+            } else {
+                showNotification('No categories available. Please contact support.', 'error');
+                return;
+            }
+
+            // Create a simple modal for post creation
+            const modal = document.createElement('div');
+            modal.className = 'post-modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Create New Post</h3>
+                        <button onclick="closeModal()" class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" id="postTitle" placeholder="Post Title" class="form-input">
+                        <select id="postCategory" class="form-input">
+                            ${categoryOptions}
+                        </select>
+                        <textarea id="postContent" placeholder="Share your thoughts..." class="form-textarea"></textarea>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="postAnonymous">
+                                <span>Post anonymously</span>
+                            </label>
+                        </div>
+                        <div class="modal-actions">
+                            <button onclick="submitPost()" class="btn btn-primary">Post</button>
+                            <button onclick="closeModal()" class="btn btn-outline">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        async function submitPost() {
+            const title = document.getElementById('postTitle').value.trim();
+            const categoryId = parseInt(document.getElementById('postCategory').value);
+            const content = document.getElementById('postContent').value.trim();
+            const isAnonymous = document.getElementById('postAnonymous').checked;
+
+            console.log('Submitting post:', { title, categoryId, content, isAnonymous });
+
+            if (!title || !content) {
+                showNotification('Please fill in all fields', 'warning');
+                return;
+            }
+
+            if (title.length < 5) {
+                showNotification('Title must be at least 5 characters long', 'warning');
+                return;
+            }
+
+            if (content.length < 10) {
+                showNotification('Content must be at least 10 characters long', 'warning');
+                return;
+            }
+
+            if (!categoryId || isNaN(categoryId)) {
+                showNotification('Please select a valid category', 'warning');
+                return;
+            }
+
+            // Verify category exists
+            const categoryExists = categories.find(cat => cat.id === categoryId);
+            if (!categoryExists) {
+                showNotification('Selected category is invalid. Please refresh the page and try again.', 'error');
+                return;
+            }
+
+            try {
+                // Submit to backend
+                const token = localStorage.getItem('authToken');
+                console.log('Sending request with token:', !!token);
+                
+                const requestBody = {
+                    title: title,
+                    content: content,
+                    category_id: categoryId,
+                    is_anonymous: isAnonymous
+                };
+                
+                console.log('Request body:', requestBody);
+                
+                const response = await fetch(buildApiUrl('/api/forum/posts'), {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                console.log('Response status:', response.status);
+
+                if (response.ok) {
+                    const newPost = await response.json();
+                    console.log('Post created successfully:', newPost);
+                    showNotification('Post created and saved to database successfully!', 'success');
+                    
+                    // Reload posts to show the new post and ensure all users can see it
+                    currentSkip = 0;
+                    await loadPosts(0, 10);
+                    
+                } else {
+                    const errorData = await response.json();
+                    console.error('API error response:', errorData);
+                    throw new Error(errorData.detail || `HTTP ${response.status}: Failed to create post`);
+                }
+            } catch (error) {
+                console.error('Error creating post:', error);
+                
+                if (error.message.includes('Could not validate credentials') || 
+                    error.message.includes('401') || 
+                    error.message.includes('Unauthorized')) {
+                    showNotification('Your session has expired. Please login again.', 'warning');
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userRole');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else if (error.message.includes('Category not found')) {
+                    showNotification('Category not found. Refreshing categories...', 'warning');
+                    // Try to reload categories and retry
+                    try {
+                        await loadForumData();
+                        showNotification('Categories refreshed. Please try creating your post again.', 'info');
+                    } catch (refreshError) {
+                        showNotification('Unable to refresh categories. Please refresh the page.', 'error');
+                    }
+                } else if (error.message.includes('fetch')) {
+                    showNotification('Network error. Please check your connection and try again.', 'error');
+                } else {
+                    showNotification(`Error creating post: ${error.message}`, 'error');
+                }
+            }
+
+            closeModal();
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.post-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        async function viewPost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+
+            // Create modal first
+            const modal = document.createElement('div');
+            modal.className = 'post-modal';
+            modal.innerHTML = `
+                <div class="modal-content large">
+                    <div class="modal-header">
+                        <h3>${post.title}</h3>
+                        <button onclick="closeModal()" class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="post-meta">
+                            <div class="author">${post.author}</div>
+                            <div class="category">${post.category}</div>
+                            <div class="time">${post.time}</div>
+                        </div>
+                        <div class="post-content-full">
+                            <p>${post.content}</p>
+                        </div>
+                        <div class="post-stats">
+                            <div class="stat">
+                                <i class="fas fa-comment"></i>
+                                <span>${post.replies || 0} replies</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-heart"></i>
+                                <span>${post.helpful || 0} helpful</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-eye"></i>
+                                <span>${post.view_count || 0} views</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="btn-like" onclick="likePost(${postId})">
+                                <i class="fas fa-heart"></i>
+                                <span>Mark as Helpful</span>
+                            </button>
+                        </div>
+                        <div class="reply-section">
+                            <h4>Replies</h4>
+                            <div class="replies-list">
+                                <div class="loading-replies">Loading replies...</div>
+                            </div>
+                            <div class="reply-form">
+                                <textarea placeholder="Write a supportive reply..." class="form-textarea"></textarea>
+                                <button class="btn btn-primary" onclick="addReply(${postId})">Reply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // Load replies from database
+            await loadReplies(postId);
+        }
+
+        async function addReply(postId) {
+            const replyTextarea = document.querySelector('.reply-form textarea');
+            const replyText = replyTextarea.value.trim();
+            
+            if (!replyText) {
+                showNotification('Please write a reply', 'warning');
+                return;
+            }
+
+            if (replyText.length < 5) {
+                showNotification('Reply must be at least 5 characters long', 'warning');
+                return;
+            }
+
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                showNotification('Please login to reply', 'warning');
+                return;
+            }
+
+            // Verify authentication first
+            try {
+                const authCheck = await fetch(buildApiUrl('/api/users/me'), {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!authCheck.ok) {
+                    showNotification('Your session has expired. Please login again.', 'warning');
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userRole');
+                    setTimeout(() => window.location.href = 'login.html', 2000);
+                    return;
+                }
+            } catch (error) {
+                showNotification('Authentication error. Please try logging in again.', 'error');
+                return;
+            }
+
+            try {
+                console.log('Submitting reply for post ID:', postId);
+                console.log('Reply content:', replyText);
+                console.log('Token available:', !!token);
+                
+                // Submit reply to backend
+                const response = await fetch(buildApiUrl(`/api/forum/posts/${postId}/replies`), {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        content: replyText,
+                        is_anonymous: false
+                    })
+                });
+
+                console.log('Reply response status:', response.status);
+
+                if (response.ok) {
+                    const newReply = await response.json();
+                    console.log('Reply created successfully:', newReply);
+                    showNotification('Reply added and saved to database successfully!', 'success');
+                    
+                    // Update post replies count locally
+                    const post = posts.find(p => p.id === postId);
+                    if (post) {
+                        post.replies++;
+                    }
+
+                    // Add reply to replies list in modal
+                    const repliesList = document.querySelector('.replies-list');
+                    const noReplies = repliesList.querySelector('.no-replies');
+                    
+                    if (noReplies) {
+                        noReplies.remove();
+                    }
+
+                    const replyElement = document.createElement('div');
+                    replyElement.className = 'reply-item';
+                    replyElement.innerHTML = `
+                        <div class="reply-header">
+                            <div class="reply-author">
+                                <i class="fas fa-user"></i>
+                                <span>You</span>
+                            </div>
+                            <span class="reply-time">Just now</span>
+                        </div>
+                        <div class="reply-content">
+                            <p>${replyText}</p>
+                        </div>
+                        <div class="reply-actions">
+                            <button class="btn-like" onclick="likeReply(${newReply.id})">
+                                <i class="fas fa-heart"></i>
+                                <span>0</span>
+                            </button>
+                        </div>
+                    `;
+                    
+                    repliesList.appendChild(replyElement);
+                    
+                    // Clear the reply form
+                    replyTextarea.value = '';
+                    
+                    // Update the posts display
+                    displayPosts(posts);
+                    
+                } else {
+                    let errorMessage = `HTTP ${response.status}: Failed to create reply`;
+                    try {
+                        const errorData = await response.json();
+                        console.error('Reply API error:', errorData);
+                        errorMessage = errorData.detail || errorData.message || errorMessage;
+                    } catch (parseError) {
+                        console.error('Could not parse error response:', parseError);
+                        errorMessage = `HTTP ${response.status}: ${response.statusText || 'Failed to create reply'}`;
+                    }
+                    throw new Error(errorMessage);
+                }
+            } catch (error) {
+                console.error('Error creating reply:', error);
+                
+                // Handle different types of errors
+                let displayMessage = 'Unknown error occurred';
+                
+                if (typeof error === 'string') {
+                    displayMessage = error;
+                } else if (error.message) {
+                    displayMessage = error.message;
+                } else if (error.detail) {
+                    displayMessage = error.detail;
+                } else {
+                    displayMessage = 'Failed to create reply. Please try again.';
+                }
+                
+                if (displayMessage.includes('Could not validate credentials') || 
+                    displayMessage.includes('401') || 
+                    displayMessage.includes('Unauthorized')) {
+                    showNotification('Your session has expired. Please login again.', 'warning');
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userRole');
+                    setTimeout(() => window.location.href = 'login.html', 2000);
+                } else if (displayMessage.includes('fetch')) {
+                    showNotification('Network error. Please check your connection and try again.', 'error');
+                } else {
+                    showNotification(`Error creating reply: ${displayMessage}`, 'error');
+                }
+            }
+        }
+
+        function displayPosts(postsToShow) {
+            const postsList = document.querySelector('.posts-list');
+            postsList.innerHTML = '';
+
+            postsToShow.forEach(post => {
+                const postCard = document.createElement('div');
+                postCard.className = 'post-card';
+                postCard.innerHTML = `
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="post-info">
+                            <h4>${post.author}</h4>
+                            <span class="post-time">${post.time}</span>
+                            <span class="post-category">${post.category}</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3>${post.title}</h3>
+                        <p>${post.content}</p>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat">
+                            <i class="fas fa-comments"></i>
+                            ${post.replies} replies
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-heart"></i>
+                            ${post.helpful || post.like_count || 0} helpful
+                        </span>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewPost(${post.id})">View Discussion</button>
+                `;
+                postsList.appendChild(postCard);
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Check authentication status
+        async function checkAuthStatus() {
+            const token = localStorage.getItem('authToken');
+            const loginBtn = document.querySelector('.login-btn');
+            const createPostBtn = document.querySelector('.btn[onclick="createPost()"]');
+            
+            if (!token) {
+                // User not logged in
+                if (loginBtn) loginBtn.textContent = 'Login';
+                if (createPostBtn) {
+                    createPostBtn.style.display = 'none';
+                }
+                return false;
+            }
+            
+            try {
+                // Verify token is valid
+                const response = await fetch(buildApiUrl('/api/users/me'), {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const user = await response.json();
+                    // User is logged in
+                    if (loginBtn) {
+                        loginBtn.textContent = `${user.full_name}`;
+                        loginBtn.href = 'dashboard.html';
+                    }
+                    if (createPostBtn) {
+                        createPostBtn.style.display = 'inline-flex';
+                    }
+                    return true;
+                } else {
+                    // Token is invalid
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userRole');
+                    if (loginBtn) loginBtn.textContent = 'Login';
+                    if (createPostBtn) {
+                        createPostBtn.style.display = 'none';
+                    }
+                    return false;
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                return false;
+            }
+        }
+
+        // Load replies from database
+        async function loadReplies(postId) {
+            try {
+                const response = await fetch(`buildApiUrl('/api/forum/posts/${postId}/replies`);
+                const repliesList = document.querySelector('.replies-list');
+                
+                if (response.ok) {
+                    const replies = await response.json();
+                    console.log('Loaded replies:', replies);
+                    
+                    if (replies.length === 0) {
+                        repliesList.innerHTML = '<div class="no-replies">No replies yet. Be the first to respond!</div>';
+                    } else {
+                        repliesList.innerHTML = '';
+                        replies.forEach(reply => {
+                            const replyElement = document.createElement('div');
+                            replyElement.className = 'reply-item';
+                            replyElement.innerHTML = `
+                                <div class="reply-header">
+                                    <div class="reply-author">
+                                        <i class="fas fa-user"></i>
+                                        <span>${reply.is_anonymous ? 'Anonymous' : 'User'}</span>
+                                    </div>
+                                    <span class="reply-time">${getTimeAgo(new Date(reply.created_at))}</span>
+                                </div>
+                                <div class="reply-content">
+                                    <p>${reply.content}</p>
+                                </div>
+                                <div class="reply-actions">
+                                    <button class="btn-like" onclick="likeReply(${reply.id})">
+                                        <i class="fas fa-heart"></i>
+                                        <span>${reply.like_count || 0}</span>
+                                    </button>
+                                </div>
+                            `;
+                            repliesList.appendChild(replyElement);
+                        });
+                    }
+                } else {
+                    console.error('Failed to load replies');
+                    repliesList.innerHTML = '<div class="no-replies">Failed to load replies. Please try again.</div>';
+                }
+            } catch (error) {
+                console.error('Error loading replies:', error);
+                const repliesList = document.querySelector('.replies-list');
+                repliesList.innerHTML = '<div class="no-replies">Error loading replies. Please check your connection.</div>';
+            }
+        }
+
+        // Like a post
+        async function likePost(postId) {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                showNotification('Please login to like posts', 'warning');
+                return;
+            }
+
+            try {
+                const response = await fetch(buildApiUrl(`/api/forum/posts/${postId}/like`), {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    showNotification('Post marked as helpful!', 'success');
+                    
+                    // Update the helpful count in the modal
+                    const helpfulStat = document.querySelector('.post-stats .stat:nth-child(2) span');
+                    if (helpfulStat) {
+                        const currentCount = parseInt(helpfulStat.textContent.split(' ')[0]) || 0;
+                        helpfulStat.textContent = `${currentCount + 1} helpful`;
+                    }
+                    
+                    // Update the post in the posts array
+                    const post = posts.find(p => p.id === postId);
+                    if (post) {
+                        post.helpful = (post.helpful || 0) + 1;
+                        displayPosts(posts);
+                    }
+                } else {
+                    let errorMessage = 'Failed to like post';
+                    try {
+                        const errorData = await response.json();
+                        errorMessage = errorData.detail || errorData.message || errorMessage;
+                    } catch (parseError) {
+                        errorMessage = `HTTP ${response.status}: ${response.statusText || 'Failed to like post'}`;
+                    }
+                    showNotification(errorMessage, 'error');
+                }
+            } catch (error) {
+                console.error('Error liking post:', error);
+                let displayMessage = 'Error liking post. Please try again.';
+                if (error.message) {
+                    displayMessage = error.message;
+                }
+                showNotification(displayMessage, 'error');
+            }
+        }
+
+        // Like a reply
+        async function likeReply(replyId) {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                showNotification('Please login to like replies', 'warning');
+                return;
+            }
+
+            try {
+                const response = await fetch(buildApiUrl(`/api/forum/replies/${replyId}/like`), {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    showNotification('Reply liked!', 'success');
+                    
+                    // Update the like count in the UI
+                    const likeButton = document.querySelector(`button[onclick="likeReply(${replyId})"] span`);
+                    if (likeButton) {
+                        const currentCount = parseInt(likeButton.textContent) || 0;
+                        likeButton.textContent = currentCount + 1;
+                    }
+                } else {
+                    let errorMessage = 'Failed to like reply';
+                    try {
+                        const errorData = await response.json();
+                        errorMessage = errorData.detail || errorData.message || errorMessage;
+                    } catch (parseError) {
+                        errorMessage = `HTTP ${response.status}: ${response.statusText || 'Failed to like reply'}`;
+                    }
+                    showNotification(errorMessage, 'error');
+                }
+            } catch (error) {
+                console.error('Error liking reply:', error);
+                let displayMessage = 'Error liking reply. Please try again.';
+                if (error.message) {
+                    displayMessage = error.message;
+                }
+                showNotification(displayMessage, 'error');
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', async function() {
+            await checkAuthStatus();
+            loadForumData();
+        });
+    </script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

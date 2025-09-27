@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - CalmCloud</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/appointments.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="js/config.js"></script>
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>CalmCloud</span>
+            </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="discussions.html" class="nav-link">Community</a></li>
+                    <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="appointments-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-calendar-check"></i>
+                    Professional Counseling
+                </div>
+                <h1>Book Your Counseling Session</h1>
+                <p>Connect with licensed mental health professionals who understand the unique challenges of college life.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-layout">
+                <!-- Counselor Selection -->
+                <div class="counselor-selection">
+                    <h2>Choose Your Counselor</h2>
+                    <div class="counselor-grid">
+                        <div class="counselor-card" data-counselor="dr-smith">
+                            <div class="counselor-avatar">
+                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop&crop=face" alt="Dr. Sarah Smith">
+                                <div class="availability-badge available">Available</div>
+                            </div>
+                            <div class="counselor-info">
+                                <h3>Dr. Sarah Smith</h3>
+                                <p class="specialization">Anxiety & Depression Specialist</p>
+                                <div class="counselor-details">
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>4.9 (127 reviews)</span>
+                                    </div>
+                                    <div class="experience">8+ years experience</div>
+                                    <div class="languages">English, Hindi</div>
+                                </div>
+                                <div class="counselor-bio">
+                                    <p>Specializes in cognitive behavioral therapy and mindfulness-based interventions for college students.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="counselor-card" data-counselor="dr-patel">
+                            <div class="counselor-avatar">
+                                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face" alt="Dr. Raj Patel">
+                                <div class="availability-badge available">Available</div>
+                            </div>
+                            <div class="counselor-info">
+                                <h3>Dr. Raj Patel</h3>
+                                <p class="specialization">Academic Stress & Career Counseling</p>
+                                <div class="counselor-details">
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>4.8 (89 reviews)</span>
+                                    </div>
+                                    <div class="experience">6+ years experience</div>
+                                    <div class="languages">English, Hindi, Gujarati</div>
+                                </div>
+                                <div class="counselor-bio">
+                                    <p>Helps students navigate academic pressure, career decisions, and work-life balance.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="counselor-card" data-counselor="dr-sharma">
+                            <div class="counselor-avatar">
+                                <img src="https://images.unsplash.com/photo-1594824388853-e0c2d2e8e8b8?w=150&h=150&fit=crop&crop=face" alt="Dr. Priya Sharma">
+                                <div class="availability-badge busy">Busy</div>
+                            </div>
+                            <div class="counselor-info">
+                                <h3>Dr. Priya Sharma</h3>
+                                <p class="specialization">Relationship & Social Issues</p>
+                                <div class="counselor-details">
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>4.9 (156 reviews)</span>
+                                    </div>
+                                    <div class="experience">10+ years experience</div>
+                                    <div class="languages">English, Hindi, Tamil</div>
+                                </div>
+                                <div class="counselor-bio">
+                                    <p>Expert in interpersonal relationships, social anxiety, and communication skills.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <div class="booking-form-container">
+                    <div class="booking-form-card">
+                        <h3>Schedule Your Session</h3>
+                        <form class="booking-form" id="bookingForm">
+                            <div class="form-group">
+                                <label for="sessionType">Session Type</label>
+                                <select id="sessionType" name="sessionType" required>
+                                    <option value="">Select session type</option>
+                                    <option value="individual">Individual Counseling (50 min)</option>
+                                    <option value="group">Group Therapy (90 min)</option>
+                                    <option value="crisis">Crisis Intervention (30 min)</option>
+                                    <option value="consultation">Initial Consultation (30 min)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="preferredDate">Preferred Date</label>
+                                    <input type="date" id="preferredDate" name="preferredDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="preferredTime">Preferred Time</label>
+                                    <select id="preferredTime" name="preferredTime" required>
+                                        <option value="">Select time</option>
+                                        <option value="09:00">9:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="14:00">2:00 PM</option>
+                                        <option value="15:00">3:00 PM</option>
+                                        <option value="16:00">4:00 PM</option>
+                                        <option value="17:00">5:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sessionMode">Session Mode</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="sessionMode" value="video" checked>
+                                        <span class="radio-custom"></span>
+                                        <div class="radio-content">
+                                            <i class="fas fa-video"></i>
+                                            <span>Video Call</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="sessionMode" value="audio">
+                                        <span class="radio-custom"></span>
+                                        <div class="radio-content">
+                                            <i class="fas fa-phone"></i>
+                                            <span>Audio Call</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="sessionMode" value="inperson">
+                                        <span class="radio-custom"></span>
+                                        <div class="radio-content">
+                                            <i class="fas fa-user"></i>
+                                            <span>In-Person</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="concerns">Primary Concerns (Optional)</label>
+                                <textarea id="concerns" name="concerns" placeholder="Briefly describe what you'd like to discuss in your session..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="urgency">Urgency Level</label>
+                                <select id="urgency" name="urgency" required>
+                                    <option value="">Select urgency</option>
+                                    <option value="routine">Routine - Within 1-2 weeks</option>
+                                    <option value="moderate">Moderate - Within a few days</option>
+                                    <option value="urgent">Urgent - Within 24 hours</option>
+                                    <option value="crisis">Crisis - Immediate attention needed</option>
+                                </select>
+                            </div>
+
+                            <div class="form-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="reminders" name="reminders" checked>
+                                    <span class="checkmark"></span>
+                                    Send me appointment reminders
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="followup" name="followup">
+                                    <span class="checkmark"></span>
+                                    Schedule follow-up sessions automatically
+                                </label>
+                            </div>
+
+                            <div class="booking-summary">
+                                <h4>Booking Summary</h4>
+                                <div class="summary-item">
+                                    <span>Counselor:</span>
+                                    <span id="selectedCounselor">Please select a counselor</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Session:</span>
+                                    <span id="selectedSession">Please select session type</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Date & Time:</span>
+                                    <span id="selectedDateTime">Please select date and time</span>
+                                </div>
+                                <div class="summary-item total">
+                                    <span>Total Cost:</span>
+                                    <span id="totalCost">Free for students</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Book Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Support -->
+    <section class="emergency-support">
+        <div class="container">
+            <div class="emergency-card">
+                <div class="emergency-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="emergency-content">
+                    <h3>Need Immediate Help?</h3>
+                    <p>If you're experiencing a mental health crisis, don't wait for an appointment.</p>
+                    <div class="emergency-actions">
+                        <a href="emergency.html" class="btn btn-danger">Get Emergency Support</a>
+                        <a href="tel:9152987821" class="btn btn-outline">Call Crisis Helpline</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>CalmCloud</span>
+                    </div>
+                    <p>Supporting student mental health with professional counseling and AI-powered assistance.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="chat.html">AI Chat</a></li>
+                        <li><a href="appointments.html">Book Appointment</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="emergency.html">Emergency Support</a></li>
+                        <li><a href="discussions.html">Community Forum</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Emergency Contacts</h4>
+                    <div class="emergency-contact">
+                        <strong>Crisis Helpline:</strong>
+                        <a href="tel:9152987821">9152987821</a>
+                    </div>
+                    <div class="emergency-contact">
+                        <strong>Campus Counseling:</strong>
+                        <a href="tel:+911234567890">+91 123 456 7890</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 CalmCloud. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Appointment Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="confirmation-content">
+            <div class="confirmation-header">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Appointment Booked Successfully!</h2>
+                <p>Your appointment request has been submitted and is pending confirmation.</p>
+            </div>
+            
+            <div class="confirmation-details">
+                <h3>Appointment Details</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <i class="fas fa-user-md"></i>
+                        <div>
+                            <label>Counselor</label>
+                            <span id="confirmCounselor">-</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-calendar"></i>
+                        <div>
+                            <label>Date & Time</label>
+                            <span id="confirmDateTime">-</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <label>Session Type</label>
+                            <span id="confirmSessionType">-</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-hashtag"></i>
+                        <div>
+                            <label>Appointment ID</label>
+                            <span id="confirmAppointmentId">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="confirmation-next-steps">
+                <h3>What happens next?</h3>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Email Confirmation</h4>
+                            <p>You'll receive a confirmation email with appointment details within 5 minutes.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Counselor Review</h4>
+                            <p>Your counselor will review and confirm the appointment within 24 hours.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Meeting Link</h4>
+                            <p>You'll receive the video call link 1 hour before your session.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="confirmation-actions">
+                <button class="btn btn-primary" onclick="goToDashboard()">
+                    <i class="fas fa-tachometer-alt"></i>
+                    View My Appointments
+                </button>
+                <button class="btn btn-outline" onclick="closeConfirmationModal()">
+                    <i class="fas fa-plus"></i>
+                    Book Another Appointment
+                </button>
+            </div>
+            
+            <div class="confirmation-contact">
+                <p><strong>Need help?</strong> Contact us at <a href="mailto:support@calmcloud.com">support@calmcloud.com</a> or call <a href="tel:9152987821">9152987821</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Counselor selection
+        document.querySelectorAll('.counselor-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove active class from all cards
+                document.querySelectorAll('.counselor-card').forEach(c => c.classList.remove('selected'));
+                
+                // Add active class to clicked card
+                this.classList.add('selected');
+                
+                // Update booking summary
+                const counselorName = this.querySelector('h3').textContent;
+                document.getElementById('selectedCounselor').textContent = counselorName;
+                
+                // Enable booking form
+                document.querySelector('.booking-form-card').classList.add('active');
+            });
+        });
+
+        // Form updates
+        document.getElementById('sessionType').addEventListener('change', function() {
+            const sessionText = this.options[this.selectedIndex].text;
+            document.getElementById('selectedSession').textContent = sessionText || 'Please select session type';
+        });
+
+        // Date and time updates
+        function updateDateTime() {
+            const date = document.getElementById('preferredDate').value;
+            const time = document.getElementById('preferredTime').value;
+            
+            if (date && time) {
+                const dateObj = new Date(date);
+                const timeText = document.getElementById('preferredTime').options[document.getElementById('preferredTime').selectedIndex].text;
+                const dateText = dateObj.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                document.getElementById('selectedDateTime').textContent = `${dateText} at ${timeText}`;
+            } else {
+                document.getElementById('selectedDateTime').textContent = 'Please select date and time';
+            }
+        }
+
+        document.getElementById('preferredDate').addEventListener('change', updateDateTime);
+        document.getElementById('preferredTime').addEventListener('change', updateDateTime);
+
+        // Set minimum date to today and maximum date to 3 months from now
+        const today = new Date();
+        const maxDate = new Date();
+        maxDate.setMonth(maxDate.getMonth() + 3);
+        
+        document.getElementById('preferredDate').min = today.toISOString().split('T')[0];
+        document.getElementById('preferredDate').max = maxDate.toISOString().split('T')[0];
+        
+        // Add date validation
+        document.getElementById('preferredDate').addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (selectedDate < today) {
+                alert('Please select a future date for your appointment.');
+                this.value = '';
+                document.getElementById('selectedDateTime').textContent = 'Please select date and time';
+            }
+        });
+
+        // Helper function to get duration based on session type
+        function getDurationFromSessionType(sessionType) {
+            const durations = {
+                'individual': 50,
+                'group': 90,
+                'crisis': 30,
+                'consultation': 30
+            };
+            return durations[sessionType] || 50;
+        }
+
+        // Helper function to restore button state (safety function)
+        function restoreButtonState(button, originalText) {
+            if (button) {
+                button.innerHTML = originalText || 'Book Appointment';
+                button.disabled = false;
+            }
+        }
+
+        // Form submission with backend integration
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            console.log('Form submission started');
+            
+            // Get form data
+            const formData = new FormData(this);
+            const appointmentData = Object.fromEntries(formData);
+            
+            console.log('Form data:', appointmentData);
+            
+            // Simple validation
+            if (!appointmentData.preferredDate || !appointmentData.preferredTime) {
+                console.log('Validation failed: Missing date or time');
+                alert('Please select a date and time for your appointment.');
+                return;
+            }
+            
+            // Check if counselor is selected
+            const selectedCounselor = document.querySelector('.counselor-card.selected');
+            if (!selectedCounselor) {
+                console.log('Validation failed: No counselor selected');
+                alert('Please select a counselor for your appointment.');
+                return;
+            }
+            
+            // Check if session type is selected
+            if (!appointmentData.sessionType) {
+                console.log('Validation failed: No session type selected');
+                alert('Please select a session type.');
+                return;
+            }
+            
+            // Check if user is logged in
+            const authToken = localStorage.getItem('authToken');
+            if (!authToken) {
+                console.log('Validation failed: No auth token');
+                alert('Please log in to book an appointment.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            console.log('All validations passed, proceeding with API call');
+            
+            // All validations passed - now show loading state
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking Appointment...';
+            submitButton.disabled = true;
+            
+            // Safety timeout to restore button after 30 seconds
+            const timeoutId = setTimeout(() => {
+                submitButton.innerHTML = originalButtonText;
+                submitButton.disabled = false;
+                console.warn('Button restored due to timeout');
+            }, 30000);
+            
+            let appointmentSuccess = false;
+            
+            try {
+                // Prepare appointment data for backend
+                const counselorName = selectedCounselor ? selectedCounselor.querySelector('h3').textContent : '';
+                
+                const backendData = {
+                    counselor_name: counselorName,
+                    appointment_date: appointmentData.preferredDate + 'T' + appointmentData.preferredTime + ':00',
+                    appointment_type: appointmentData.sessionType || 'individual',
+                    duration: getDurationFromSessionType(appointmentData.sessionType),
+                    notes: appointmentData.concerns || '',
+                    is_emergency: appointmentData.urgency === 'crisis' || appointmentData.urgency === 'urgent',
+                    contact_preference: 'email'
+                };
+                
+                console.log('Submitting appointment data:', backendData);
+                
+                const response = await fetch('buildApiUrl('/api/appointments/book-simple', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(backendData)
+                });
+                
+                let result = null;
+                try {
+                    result = await response.json();
+                } catch (parseError) {
+                    console.error('Failed to parse response:', parseError);
+                    alert('Server error. Please try again later.');
+                }
+                
+                if (response.ok && result && typeof result.id !== 'undefined') {
+                    // Success case
+                    console.log('Appointment booked successfully:', result);
+                    showAppointmentConfirmation(result, backendData);
+                    appointmentSuccess = true;
+                    
+                    // Reset form only on success
+                    this.reset();
+                    document.querySelector('.booking-form-card').classList.remove('active');
+                    document.querySelectorAll('.counselor-card').forEach(card => card.classList.remove('selected'));
+                    
+                    // Reset summary
+                    document.getElementById('selectedCounselor').textContent = 'Please select a counselor';
+                    document.getElementById('selectedSession').textContent = 'Please select session type';
+                    document.getElementById('selectedDateTime').textContent = 'Please select date and time';
+                    
+                } else {
+                    // Error case
+                    let errorMessage = 'Failed to book appointment. Please try again.';
+                    
+                    if (!result) {
+                        errorMessage = 'Server error. Please try again later.';
+                    } else if (response.status === 401) {
+                        errorMessage = 'Please log in again to book an appointment.';
+                        localStorage.removeItem('authToken');
+                        setTimeout(() => window.location.href = 'login.html', 2000);
+                    } else if (response.status === 400) {
+                        errorMessage = result.detail || 'Invalid appointment data. Please check your selections.';
+                    } else if (response.status === 500) {
+                        errorMessage = 'Server error. Please try again later.';
+                    } else if (result && result.detail) {
+                        errorMessage = result.detail;
+                    } else if (result && typeof result.id === 'undefined') {
+                        errorMessage = 'Appointment may have been created, but confirmation failed. Please check your appointments.';
+                    }
+                    
+                    alert(errorMessage);
+                    console.error('Appointment booking failed:', result);
+                }
+                
+            } catch (error) {
+                console.error('Error booking appointment:', error);
+                alert('Failed to book appointment. Please check your connection and try again.');
+            } finally {
+                // Always restore button state
+                console.log('Restoring button state...');
+                clearTimeout(timeoutId);
+                submitButton.innerHTML = originalButtonText;
+                submitButton.disabled = false;
+                
+                if (appointmentSuccess) {
+                    console.log('Appointment booking completed successfully');
+                } else {
+                    console.log('Appointment booking failed or was cancelled');
+                }
+            }
+        });
+
+        // Urgency level handling
+        document.getElementById('urgency').addEventListener('change', function() {
+            if (this.value === 'crisis') {
+                if (confirm('For crisis situations, we recommend immediate emergency support. Would you like to access emergency resources now?')) {
+                    window.location.href = 'emergency.html';
+                }
+            }
+        });
+
+        // Appointment confirmation functions
+        function showAppointmentConfirmation(result, appointmentData) {
+            // Populate confirmation details
+            document.getElementById('confirmCounselor').textContent = appointmentData.counselor_name;
+            document.getElementById('confirmAppointmentId').textContent = result.id;
+            
+            // Format date and time
+            const appointmentDate = new Date(appointmentData.appointment_date);
+            const formattedDateTime = appointmentDate.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+            document.getElementById('confirmDateTime').textContent = formattedDateTime;
+            
+            // Session type
+            const sessionTypes = {
+                'individual': 'Individual Counseling (50 min)',
+                'group': 'Group Therapy (90 min)',
+                'crisis': 'Crisis Intervention (30 min)',
+                'consultation': 'Initial Consultation (30 min)'
+            };
+            document.getElementById('confirmSessionType').textContent = 
+                sessionTypes[appointmentData.appointment_type] || appointmentData.appointment_type;
+            
+            // Show modal
+            document.getElementById('confirmationModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // Send confirmation email (simulate)
+            sendConfirmationEmail(result, appointmentData);
+        }
+
+        function closeConfirmationModal() {
+            document.getElementById('confirmationModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('confirmationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeConfirmationModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('confirmationModal').style.display === 'flex') {
+                closeConfirmationModal();
+            }
+        });
+
+        function goToDashboard() {
+            const userRole = localStorage.getItem('userRole');
+            if (userRole === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        }
+
+        function sendConfirmationEmail(result, appointmentData) {
+            // In a real application, this would trigger an email
+            console.log('Sending confirmation email for appointment:', result.id);
+            
+            // Show email notification
+            setTimeout(() => {
+                showNotification('📧 Confirmation email sent to your registered email address!', 'success');
+            }, 2000);
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+    </script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

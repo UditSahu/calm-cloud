@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CalmCloud</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+        }
+        
+        .about-content {
+            padding: 4rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .about-content h2 {
+            color: #667eea;
+            margin: 2rem 0 1rem;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <div class="theme-toggle-container">
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+            <div class="toggle-icon">
+                <i class="fas fa-moon" id="darkModeIcon"></i>
+            </div>
+            <span class="toggle-text" id="toggleText">Dark</span>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="forum.html" class="nav-link">Community</a></li>
+                    <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="journal.html" class="nav-link">Journal</a></li>
+                    <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="container">
+                <h1>About CalmCloud</h1>
+                <p>Empowering mental wellness through technology and compassion</p>
+            </div>
+        </section>
+
+        <!-- About Content -->
+        <section class="about-content">
+            <div class="container">
+                <h2>Our Mission</h2>
+                <p>CalmCloud was born from a simple yet powerful belief: every mind deserves care. We're dedicated to making mental health support accessible, affordable, and effective for college students across India and beyond.</p>
+
+                <h2>Our Story</h2>
+                <p>Founded by a team of mental health advocates, technologists, and students who understood the unique challenges facing today's college students, CalmCloud represents a new approach to mental wellness. We combine cutting-edge AI technology with evidence-based therapeutic practices to create a comprehensive support ecosystem.</p>
+
+                <h2>What We Do</h2>
+                <p>CalmCloud provides a comprehensive digital mental health platform featuring:</p>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>24/7 AI-powered mental health support</li>
+                    <li>Evidence-based screening and assessment tools</li>
+                    <li>Peer support community forums</li>
+                    <li>Personal journaling and mood tracking</li>
+                    <li>Educational resources and guided content</li>
+                    <li>Connection to licensed mental health professionals</li>
+                </ul>
+
+                <h2>Our Values</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                    <div style="text-align: center; padding: 1.5rem;">
+                        <i class="fas fa-heart" style="font-size: 2rem; color: #667eea; margin-bottom: 1rem;"></i>
+                        <h3>Compassion</h3>
+                        <p>Every interaction is guided by empathy and understanding</p>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem;">
+                        <i class="fas fa-shield-alt" style="font-size: 2rem; color: #667eea; margin-bottom: 1rem;"></i>
+                        <h3>Privacy</h3>
+                        <p>Your mental health journey is completely confidential</p>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem;">
+                        <i class="fas fa-users" style="font-size: 2rem; color: #667eea; margin-bottom: 1rem;"></i>
+                        <h3>Community</h3>
+                        <p>Healing happens best in supportive environments</p>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem;">
+                        <i class="fas fa-lightbulb" style="font-size: 2rem; color: #667eea; margin-bottom: 1rem;"></i>
+                        <h3>Innovation</h3>
+                        <p>Technology should enhance, not replace, human connection</p>
+                    </div>
+                </div>
+
+                <h2>Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Mental Health Professionals</h3>
+                        <p>Licensed therapists and counselors who guide our clinical approach</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Technology Team</h3>
+                        <p>Developers and AI specialists creating innovative solutions</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Student Advocates</h3>
+                        <p>Current and former students who understand the challenges firsthand</p>
+                    </div>
+                </div>
+
+                <h2>Our Commitment</h2>
+                <p>We're committed to continuous improvement, evidence-based practices, and putting student mental health first. Every feature we build, every resource we curate, and every interaction we facilitate is designed with one goal in mind: helping you thrive.</p>
+
+                <div style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 2rem; border-radius: 12px; margin: 3rem 0; text-align: center;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Ready to Start Your Journey?</h3>
+                    <p style="margin-bottom: 2rem;">Join thousands of students who have found support and healing through CalmCloud.</p>
+                    <a href="register.html" class="btn btn-primary" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600;">Get Started Today</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>CalmCloud</span>
+                    </div>
+                    <p>Your Mind Deserves Care. Find comfort, guidance, and tools to heal, grow, and thrive.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="/chat.html">AI Assistant</a></li>
+                        <li><a href="/assessment.html">Mental Health Assessment</a></li>
+                        <li><a href="/forum.html">Community Support</a></li>
+                        <li><a href="/resources.html">Educational Resources</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/journal.html">Personal Journal</a></li>
+                        <li><a href="/mood-tracker.html">Mood Tracking</a></li>
+                        <li><a href="/meditation.html">Guided Meditation</a></li>
+                        <li><a href="/crisis-support.html">Crisis Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about.html">About Us</a></li>
+                        <li><a href="/how-it-works.html">How It Works</a></li>
+                        <li><a href="/sitemap.html">Site Map</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <ul>
+                        <li><a href="tel:9152987821">Vandrevala Foundation</a></li>
+                        <li><a href="tel:108">Emergency Services</a></li>
+                        <li><a href="/crisis-resources.html">Crisis Resources</a></li>
+                        <li><a href="/find-therapist.html">Find a Therapist</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 CalmCloud | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
